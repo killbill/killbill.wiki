@@ -32,7 +32,7 @@ To manually uninstall a bundle: `rm -rf configuration/org.eclipse.osgi/bundles/<
 * The bundle jar is created using the `org.apache.felix:maven-bundle-plugin` plugin. The MANIFEST.MF is created automatically, the magic being in the `Import-Package` element of the pom.xml.
 * All dependencies, including the MANIFEST.MF, are added into the jar using the assembly plugin (see assembly.xml).
 * Gem dependencies are packaged into the gemrepo.jar (eventually added to the bundle via the assembly plugin) via `com.proofpoint.platform:bundler-packaging-plugin`. Note that one currently needs my private version for it to work with ruby 1.9 (1.2-SNAPSHOT), but Matt should be able to cut a release soon.
-* You can test the gemrepo jar by requiring it in a ruby script, e.g. `ruby -e 'require "/path/to/killbill/notifications/target/killbill-notifications-0.1.49-SNAPSHOT-gemrepo.jar"; require "rails/commands/server"'`
+* You can test the gemrepo jar by requiring it in a ruby script, e.g. `ruby -r/path/to/killbill/notifications/target/killbill-notifications-0.1.49-SNAPSHOT-gemrepo.jar -S gem list`
 
 ## Current issues
 
