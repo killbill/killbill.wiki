@@ -9,12 +9,12 @@ For debugging, start the console using the -consoleLog flag: `java -Xmx2G -XX:Ma
 
 ### Useful console commands
 
-# Install a bundle: `install file:/path/to/foo.jar`
-# `start`
-# `stop`
-# `uninstall`
-# `ss`
-# Print bundle dependencies: `diag <id>`
+* Install a bundle: `install file:/path/to/foo.jar`
+* `start`
+* `stop`
+* `uninstall`
+* `ss`
+* Print bundle dependencies: `diag <id>`
 
 To manually uninstall a bundle: `rm -rf configuration/org.eclipse.osgi/bundles/<id>/`
 
