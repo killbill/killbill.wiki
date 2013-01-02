@@ -32,14 +32,16 @@ To manually uninstall a bundle: `rm -rf configuration/org.eclipse.osgi/bundles/<
 * The bundle jar is created using the `org.apache.felix:maven-bundle-plugin` plugin. The MANIFEST.MF is created automatically, the magic being in the `Import-Package` element of the pom.xml.
 * All dependencies, including the MANIFEST.MF, are added into the jar using the assembly plugin (see assembly.xml).
 * Gem dependencies are packaged into the gemrepo.jar (eventually added to the bundle via the assembly plugin) via `com.proofpoint.platform:bundler-packaging-plugin`. Note that one currently needs my private version for it to work with ruby 1.9 (1.2-SNAPSHOT), but Matt should be able to cut a release soon.
+* You can test the gemrepo jar by requiring it in a ruby script, e.g. `ruby -e 'require "/path/to/killbill/notifications/target/killbill-notifications-0.1.49-SNAPSHOT-gemrepo.jar"; require "rails/commands/server"'`
 
 ## Current issues
 
 * Gem leaks: although we bundle all gems in the jar, JRuby still leaks when looking for gems, causing potential issues like:
 
-    Gem::LoadError: Unable to activate actionmailer-4.0.0.beta, because actionpack-3.2.9 conflicts with actionpack (= 4.0.0.beta)
-      raise_if_conflicts at classpath:/META-INF/jruby.home/lib/ruby/shared/rubygems/specification.rb:1637
-                activate at classpath:/META-INF/jruby.home/lib/ruby/shared/rubygems/specification.rb:746
-
+```
+Gem::LoadError: Unable to activate actionmailer-4.0.0.beta, because actionpack-3.2.9 conflicts with actionpack (= 4.0.0.beta)
+ raise_if_conflicts at classpath:/META-INF/jruby.home/lib/ruby/shared/rubygems/specification.rb:1637
+           activate at classpath:/META-INF/jruby.home/lib/ruby/shared/rubygems/specification.rb:746
+```
 
 The current workaround is to uninstall the offending gems and/or switch to another version of ruby without any gem installed (e.g. `rvm install jruby-head` or `rvm upgrade jruby-head` and `rvm use jruby-head`)
