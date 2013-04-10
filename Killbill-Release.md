@@ -14,6 +14,11 @@ This will create a tag.
 
 If that steps fails, you can restart it by specifying the tag:
 
+* Step 4: Close and release the repo:
+
+Follow the steps [here](http://www.sonatype.com/books/nexus-book/reference/staging-sect-managing-staging.html)
+
+
 # Pre-requisites 
 
 [maven tips for github](http://www.sonatype.com/people/2009/09/maven-tips-and-tricks-using-github/)
