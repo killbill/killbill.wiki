@@ -20,6 +20,13 @@ If that steps fails, you can restart it by specifying the tag:
 
 Follow the steps [here](http://www.sonatype.com/books/nexus-book/reference/staging-sect-managing-staging.html)
 
+If you are having some issues and need to (re) upload the all the artifacts, you can do it manually:
+Go in the checkout/target directory:
+`jar -cvf bundle.jar project.pom project.pom.asc project.jar project.jar.asc ....`
+
+where project is the name of your repo and include as many artifact with their signature as you have.
+
+
 
 # Pre-requisites 
 
