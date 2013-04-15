@@ -3,7 +3,7 @@ Summary of the steps (and gottcha) to release Killbill
 
 # Killbill Release
 
-* Step 1:  All code should be checked-in. Ideally we only do release from 'master'
+* Step 1:  All code should be checked-in and all tests, fast and slow, run (`mvn clean install`). Ideally we only release from 'master'
 * Step 2: release prepare
 `> mvn release:clean release:prepare`
 
@@ -17,8 +17,9 @@ If that steps fails, you can restart it by specifying the tag:
 `mvn -DconnectionUrl=scm:git:git@github.com:killbill/killbill.git -Dtag=your_tag release:perform`
 
 * Step 4: Close and release the repo:
+`> mvn nexus-staging:release`
 
-Follow the steps [here](http://www.sonatype.com/books/nexus-book/reference/staging-sect-managing-staging.html)
+Alternatively, you can follow the steps [here](http://www.sonatype.com/books/nexus-book/reference/staging-sect-managing-staging.html).
 
 If you are having some issues and need to (re) upload the all the artifacts, you can do it manually:
 Go in the checkout/target directory:
