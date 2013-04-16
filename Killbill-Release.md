@@ -27,6 +27,8 @@ Go in the checkout/target directory:
 
 where project is the name of your repo and include as many artifact with their signature as you have.
 
+Then you need to go under 'Staging Upload' and select 'Upload Mode' = 'Artifact Bundle', and select the bundle you just created.
+
 
 
 # Pre-requisites 
