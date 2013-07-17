@@ -25,10 +25,15 @@ There is a [config directory](https://github.com/killbill/killbill-plugin-framew
 In addition to re-generating the models, one must also:
 * Update killbill.rb to update the IMPORT_KILLBILL_APIS if needed
 * Update the OSGI import/export mechanism in killbill:
-** [OSGIConfig](https://github.com/killbill/killbill/blob/master/util/src/main/java/com/ning/billing/util/config/OSGIConfig.java)
-** [pom.xml for jruby](https://github.com/killbill/killbill/blob/master/osgi-bundles/bundles/jruby/pom.xml) 
+    * [OSGIConfig](https://github.com/killbill/killbill/blob/master/util/src/main/java/com/ning/billing/util/config/OSGIConfig.java)
+    * [pom.xml for jruby](https://github.com/killbill/killbill/blob/master/osgi-bundles/bundles/jruby/pom.xml) 
 * Then once the killbill-plugin-framework-ruby, all the plugins should be updated with the new base killbill-plugin-framework-ruby, retested and released
 
 ## Client API
 
 Each client API should have a config file which is the input to the java parser, and code should bere-generated. As an example, for the [killbill-client-ruby](https://github.com/killbill/killbill-client-ruby), this is the [config](https://github.com/killbill/killbill-client-ruby/tree/master/gen_config)
+
+# Release
+
+Each repo that was modified should now see its artifact version increased, and all those new versions should appear in the [parent oss](https://github.com/killbill/killbill-oss-parent). Each of those should now be released starting from parent pom and down the list of dependency.
+
