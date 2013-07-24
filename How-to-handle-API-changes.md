@@ -5,6 +5,7 @@ There are 2 types of API changes in Kill Bill:
 * [killbill-plugin-api](https://github.com/killbill/killbill-plugin-api) : Those are the API the plugins need to implement, so Kill Bill can interract with the plugins.
 
 In both cases the following steps need to happen:
+
 1. Update the code (api and implementation(s) of api in repo)
 2. Update the poms
 3. Regenerate client libraries and [plugin ruby framework](https://github.com/killbill/killbill-plugin-framework-ruby) if needed using the [java parser](https://github.com/killbill/killbill-java-parser)
