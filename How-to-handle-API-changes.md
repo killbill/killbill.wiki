@@ -17,11 +17,11 @@ In both cases the following steps need to happen:
 
 # Code regeneration
 
-The [README](https://github.com/killbill/killbill-java-parser/blob/master/README.md) page of the java parser explains briefly hot to use the tool. In addition, the repo that need to be regenerated also have config files that can be used for the regeneration.
+The [README](https://github.com/killbill/killbill-java-parser/blob/master/README.md) page of the java parser explains briefly how to use the tool. In addition, the repo that needs to be regenerated also have config files that can be used for the regeneration.
 
 ## killbill-plugin-framework-ruby and ruby plugins
 
-There is a [config directory](https://github.com/killbill/killbill-plugin-framework-ruby/tree/master/gen_config) which explains how to re-generate the code. This directory has a cinfig for both killbill-api and killbill-plugin-api. 
+There is a [config directory](https://github.com/killbill/killbill-plugin-framework-ruby/tree/master/gen_config) which explains how to re-generate the code. This directory has a config for both killbill-api and killbill-plugin-api. 
 
 In addition to re-generating the models, one must also:
 * Update killbill.rb to update the IMPORT_KILLBILL_APIS if needed
