@@ -1,0 +1,46 @@
+== Multi-Tenancy vs RBAC
+
+Kill Bill supports multi-tenancy as well as RBAC: you can configure to use one or the other, or both.
+
+To disable multi-tenancy (enabled by default), use the configuration parameter:
+[source,java]
+----
+-Dkillbill.tenant.multitenancy.enabled=false
+----
+
+Configuration of RBAC is driven by Shiro (see shiro.ini).
+
+=== Multi-Tenancy
+
+When creating a tenant, you need to specify an *apiKey* and *apiSecret*. These are your admin credentials for your tenant: whenever you specify them (e.g. via HTTP basic authentication) in your API call, you will be identified as admin in your own tenant and granted full access. These are the credentials you should use without RBAC.
+
+To use multi-tenancy with RBAC, a regular user should specify his own credentials as defined in your configured in http://shiro.apache.org/realm.html[your realm] (shiro.ini, LDAP, etc.) and specify the tenant id via the header *X-Killbill-Tenant*.
+
+=== RBAC
+
+Users, roles and permissions are not stored in Kill Bill, but instead in in http://shiro.apache.org/realm.html[a realm] you configure.
+
+The easiest way to get started with RBAC is to use the shiro.ini file to define them, for example:
+
+[source,java]
+----
+[main]
+jdbcRealm=com.ning.billing.server.security.KillbillJdbcRealm
+iniRealm = org.apache.shiro.realm.text.IniRealm
+securityManager.realms = $jdbcRealm, $iniRealm
+
+[urls]
+/1.0/kb/** = authcBasic
+
+[users]
+# username = password, role1, role2,...
+jsmith = jsmithsPassword, customersupport
+abrown = abrownsPassword, finance
+
+[roles]
+# rolename = permissionDefinition1, permissionDefinition2, ...
+customersupport = refund, credit
+finance = refund, credit, invoiceitemadjustment
+----
+
+For more advanced integrations, you can configure Shiro to get users, roles and permissions from an LDAP or ActiveDirectory instance.
