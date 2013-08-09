@@ -12,14 +12,13 @@ Configuration of RBAC is driven by Shiro (see shiro.ini).
 
 === Multi-Tenancy
 
-When creating a tenant, you need to specify an *apiKey* and *apiSecret*. These are your api credentials for your tenant.
+When creating a tenant, you need to specify an *apiKey* and *apiSecret*. These are your api credentials for your tenant. *apiKey* is unique across all tenants.
 
 For each API call, you need to specify the following headers:
 [source,java]
 ----
 X-Killbill-ApiKey: apiKey
 X-Killbill-ApiSecret: apiSecret
-X-Killbill-Tenant: your-tenant-uuid
 ----
 
 === RBAC
