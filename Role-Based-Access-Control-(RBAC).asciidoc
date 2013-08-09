@@ -14,7 +14,7 @@ Configuration of RBAC is driven by Shiro (see shiro.ini).
 
 When creating a tenant, you need to specify an *apiKey* and *apiSecret*. These are your admin credentials for your tenant: whenever you specify them (e.g. via HTTP basic authentication) in your API call, you will be identified as admin in your own tenant and granted full access. These are the credentials you should use without RBAC.
 
-To use multi-tenancy with RBAC, a regular user should specify his own credentials as defined in your configured in http://shiro.apache.org/realm.html[your realm] (shiro.ini, LDAP, etc.) and specify the tenant id via the header *X-Killbill-Tenant*.
+To use multi-tenancy with RBAC, a regular user should specify his own credentials as defined in http://shiro.apache.org/realm.html[your realm] (shiro.ini, LDAP, etc.) and specify the tenant id via the header *X-Killbill-Tenant*.
 
 === RBAC
 
