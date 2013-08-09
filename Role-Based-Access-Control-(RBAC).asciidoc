@@ -44,3 +44,19 @@ finance = refund, credit, invoiceitemadjustment
 ----
 
 For more advanced integrations, you can configure Shiro to get users, roles and permissions from an LDAP or ActiveDirectory instance.
+
+
+== Checking permissions
+
+=== Kill Bill core
+
+Kill Bill uses AOP via Guice to check permissions (Kill Bill doesn't look at roles). The killbill-api jar doesn't depend on Shiro directly, by default implementations of the APIs use the following annotation:
+
+[source,java]
+----
+@RequiresPermissions("account:create")
+----
+
+=== Plugins
+
+Since AOP is not available by default in OSGI plugins, the easiest way to leverage the RBAC framework in your plugin is via http://shiro.apache.org/authorization.html#Authorization-ProgrammaticAuthorization[Programmatic Authorization].
