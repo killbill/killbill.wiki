@@ -5,7 +5,7 @@ Kill Bill supports multi-tenancy as well as RBAC: you can configure to use one o
 To disable multi-tenancy (enabled by default), use the configuration parameter:
 [source,java]
 ----
--Dkillbill.tenant.multitenancy.enabled=false
+-Dkillbill.server.multitenant=false
 ----
 
 Configuration of RBAC is driven by Shiro (see shiro.ini).
