@@ -12,13 +12,19 @@ Configuration of RBAC is driven by Shiro (see shiro.ini).
 
 === Multi-Tenancy
 
-When creating a tenant, you need to specify an *apiKey* and *apiSecret*. These are your admin credentials for your tenant: whenever you specify them (e.g. via HTTP basic authentication) in your API call, you will be identified as admin in your own tenant and granted full access. These are the credentials you should use without RBAC.
+When creating a tenant, you need to specify an *apiKey* and *apiSecret*. These are your api credentials for your tenant.
 
-To use multi-tenancy with RBAC, a regular user should specify his own credentials as defined in http://shiro.apache.org/realm.html[your realm] (shiro.ini, LDAP, etc.) and specify the tenant id via the header *X-Killbill-Tenant*.
+For each API call, you need to specify the following headers:
+[source,java]
+----
+X-Killbill-ApiKey: apiKey
+X-Killbill-ApiSecret: apiSecret
+X-Killbill-Tenant: your-tenant-uuid
+----
 
 === RBAC
 
-Users, roles and permissions are not stored in Kill Bill, but instead in in http://shiro.apache.org/realm.html[a realm] you configure.
+Users, roles and permissions are not stored in Kill Bill, but instead in http://shiro.apache.org/realm.html[a realm] (shiro.ini, LDAP, etc.) you configure.
 
 The easiest way to get started with RBAC is to use the shiro.ini file to define them, for example:
 
@@ -30,6 +36,7 @@ iniRealm = org.apache.shiro.realm.text.IniRealm
 securityManager.realms = $jdbcRealm, $iniRealm
 
 [urls]
+# Use basic authentication
 /1.0/kb/** = authcBasic
 
 [users]
