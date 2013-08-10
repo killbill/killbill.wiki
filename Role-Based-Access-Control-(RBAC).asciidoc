@@ -1,6 +1,6 @@
 == Multi-Tenancy vs RBAC
 
-Kill Bill supports multi-tenancy as well as RBAC: you can configure to use one or the other, or both.
+Kill Bill supports multi-tenancy as well as RBAC: you can configure to use one or the other, or both. RBAC is defined per tenant when multi-tenancy is enabled.
 
 To disable multi-tenancy (enabled by default), use the configuration parameter:
 [source,java]
@@ -23,16 +23,15 @@ X-Killbill-ApiSecret: apiSecret
 
 === RBAC
 
-Users, roles and permissions are not stored in Kill Bill, but instead in http://shiro.apache.org/realm.html[a realm] (shiro.ini, LDAP, etc.) you configure.
+Users, roles and permissions are not stored in Kill Bill, but instead in http://shiro.apache.org/realm.html[a realm] (security-specific DAO) you configure outside of Kill Bill. This can be a text file (shiro.ini), tables in a database (JDBC), an external service (LDAP), etc.
 
 The easiest way to get started with RBAC is to use the shiro.ini file to define them, for example:
 
 [source,java]
 ----
 [main]
-jdbcRealm=com.ning.billing.server.security.KillbillJdbcRealm
 iniRealm = org.apache.shiro.realm.text.IniRealm
-securityManager.realms = $jdbcRealm, $iniRealm
+securityManager.realms = $iniRealm
 
 [urls]
 # Use basic authentication
@@ -40,23 +39,25 @@ securityManager.realms = $jdbcRealm, $iniRealm
 
 [users]
 # username = password, role1, role2,...
+# Passwords can be encrypted, see the Shiro configuration
 jsmith = jsmithsPassword, customersupport
 abrown = abrownsPassword, finance
 
 [roles]
 # rolename = permissionDefinition1, permissionDefinition2, ...
-customersupport = refund, credit
-finance = refund, credit, invoiceitemadjustment
+customersupport = payment:refund, invoice:credit
+finance = payment:refund, invoice:credit, invoice:item_adjustment
 ----
 
 For more advanced integrations, you can configure Shiro to get users, roles and permissions from an LDAP or ActiveDirectory instance.
 
+Kill Bill has no knowledge of users and roles. Permissions however are defined in the https://github.com/killbill/killbill-api/blob/rbac/src/main/java/com/ning/billing/security/Permission.java[API].
 
 == Checking permissions
 
 === Kill Bill core
 
-Kill Bill uses AOP via Guice to check permissions (Kill Bill doesn't look at roles). The killbill-api jar doesn't depend on Shiro directly, by default implementations of the APIs use the following annotation:
+Kill Bill uses AOP via Guice to check permissions via the following annotation:
 
 [source,java]
 ----
