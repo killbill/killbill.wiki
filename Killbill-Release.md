@@ -3,7 +3,11 @@ Summary of the steps (and gottcha) to release Killbill
 
 # Killbill Release
 
-* Step 1:  All code should be checked-in and all tests, fast and slow, run (`mvn clean install`). Ideally we only release from 'master'
+* Step 1:  Pre-requisites
+  * All code should be checked-in and all tests, fast and slow, run (`mvn clean install`). Ideally we only release from 'master'
+  * Update `server/src/main/resources/update-checker/killbill-server-update-list.properties` with the new release info
+  * If `killbill-api` and/or `killbill-plugin-api` were changed, regenerate the `killbill` gem and update all plugins with the latest version. Update test plugins in `beatrix/src/test/resources/`
+  * If JAX-RS was changed, regenerate the `killbill-client` gem and update Kaui. Regenerate the docs as well.
 * Step 2: release prepare
 `> mvn release:clean release:prepare`
 
