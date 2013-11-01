@@ -84,7 +84,25 @@ select
 from subscription_events se
 where 1 = 1
 and se.is_active = 1
-and se.account_Record_id = 7497
+and se.account_record_id = 7497
 order by se.subscription_id, se.effective_date
+;
+
+
+-- AST (Analytics)
+select
+  subscription_id
+, date(requested_timestamp) ts
+, event
+, next_slug
+, next_service
+, next_state
+, next_start_date
+, next_end_date
+/*, created_by*/
+from analytics_subscription_transitions
+where 1 = 1
+and account_record_id = 7497
+order by subscription_id, record_id
 ;
 ```
