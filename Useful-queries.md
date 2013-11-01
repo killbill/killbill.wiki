@@ -69,4 +69,22 @@ and n.search_key1 = 7497
 and b.search_key1 = 7497
 order by n.effective_date, q_r_id, b.processing_available_date, b_r_id
 ;
+
+
+-- Subscription events
+select
+  se.record_id
+, se.subscription_id
+, se.event_type
+, se.user_type
+, se.requested_date
+, se.effective_date
+, se.plan_name
+, se.phase_name
+from subscription_events se
+where 1 = 1
+and se.is_active = 1
+and se.account_Record_id = 7497
+order by se.subscription_id, se.effective_date
+;
 ```
