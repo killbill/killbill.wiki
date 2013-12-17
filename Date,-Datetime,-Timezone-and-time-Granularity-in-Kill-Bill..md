@@ -44,7 +44,7 @@ From an entitlement point of view, the system will reflect the current plan and 
 
 ## Data Abstraction Layer:
 
-The Kill Bill database schema relies on the Datetime SQL abstraction. Unlike the timestamp, those Datetime represent a date with time but do not specify a timezone information, and so the interpretation will depend upon the time zone of the database server. Since Kill Bill will store those Datetime in UTC, it is mandatory to have the database set for UTC.
+The Kill Bill database schema relies on the Datetime SQL abstraction. Unlike the timestamp, those Datetime represent a date with time but do not specify a timezone information, and so the interpretation will depend upon the time zone of the database server. Since Kill Bill will store those Datetime in UTC, it is mandatory to have the database configured in UTC.
 
 
 
