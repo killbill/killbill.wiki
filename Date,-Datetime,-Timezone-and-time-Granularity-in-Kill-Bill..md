@@ -23,14 +23,14 @@ In order to set the JVM to 'UTC' one can add the following System property:
 
 ## [REST APIs](http://docs.kill-bill.org/userguide.html#_rest_api)
 
-KB APIs that accept dates as an argument will allow the following:
+KB APIs that accept dates as an argument will allow for the following:
 * A fully qualified Datetime (a point in time).
 * A Date
 
 If there is a need to convert from a Datetime to a Date, the conversion will occur by specifying the account timezone, so the resulting Date is as seen by the customer. This would for instance be the case when triggering a future invoice by specifying a target Datetime.
 
 If there is a need to convert from a Date to Datetime, this is obviously more subtle as we can't infer the additional precision to compute the time. The Date is always interpreted to be a Date as seen by the customer:
-The system will often use an arbitrary reference time in such a way that converting back from that fully qualified Datetime using the account timezone would give us back the original Date provided
+The system will often use an arbitrary reference time in such a way that converting back from that fully qualified Datetime using the account timezone would give us back the original Date provided.
 
 ## Behavior:
 
