@@ -43,7 +43,7 @@ In the default mode, Kill Bill will react to changes immediately and trigger a n
 
 From an entitlement point of view, the system will reflect the current plan and therefore two different calls to retrieve the plan information on January 1st may lead to different results since there was a change of plan during that day.
 
-# Data Abstraction Layer:
+## Data Abstraction Layer:
 
 The Kill Bill database schema relies on the Datetime SQL abstraction. Unlike the timestamp, those Datetime represent a date with time but do not specify a timezone information, and so the interpretation will depend upon the time zone of the database server. Since Kill Bill will store those Datetime in UTC, it is mandatory to have the database set for UTC.
 
