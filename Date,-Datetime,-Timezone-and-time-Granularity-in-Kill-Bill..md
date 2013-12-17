@@ -1,10 +1,9 @@
 ## Overall Concepts of Date, Time and Timezone for Kill Bill
 
-Kill Bill 's granularity is the day, and as a result the system will not invoice for portions of a day.
-
-Each account in Kill Bill has a default timezone and that timezone is used throughout the system to be able to convert a DateTime into a Date into the account Timezone.
-
-Kill Bill will internally use UTC for all its Datetime manipulation, but any Date information is interpreted as a Date in the account timezone.
+A few general concepts around time in Kill Bill:
+* Kill Bill 's granularity is the day, and as a result the system will not invoice for portions of a day.
+* Each account in Kill Bill has a default timezone and that timezone is used throughout the system to be able to convert a DateTime into a Date into the account Timezone.
+* Kill Bill will internally use UTC for all its Datetime manipulation, but any Date information is interpreted as a Date in the account timezone.
 
 ## System Configuration
 
