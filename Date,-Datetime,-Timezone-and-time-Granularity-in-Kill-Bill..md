@@ -12,12 +12,12 @@ From an operation point of view, there are different places where timezone may b
 2. JVM setting  
 3. Database server  
 
-It is mandatory to have at least the Kill Bill server or the JVM timezone setting set to 'UTC'. In addition, it is also mandatory to have the Database timezone set to 'UTC'.
+It is required to have at least the Kill Bill server and/or the JVM timezone setting set to 'UTC'. In addition, it is also mandatory to have the Database timezone set to 'UTC'. Failure to set those properly could lead to strange bugs.
 
-In order to set the Database server to 'UTC':
+In order to set the Database server to 'UTC', one can use:
 ``SET GLOBAL time_zone = timezone;``
 
-In order to set the JVM is 'UTC':
+In order to set the JVM to 'UTC' one can add the following System property:
 `-Duser.timezone=UTC`
 
 
