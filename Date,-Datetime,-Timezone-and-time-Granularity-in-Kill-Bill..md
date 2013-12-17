@@ -8,9 +8,9 @@ A few general concepts around time in Kill Bill:
 ## System Configuration
 
 From an operation point of view, there are different places where timezone may be set:  
-1. Server on which Kill Bill runs
-2. JVM setting
-3. Database server
+1. Server on which Kill Bill runs  
+2. JVM setting  
+3. Database server  
 
 It is mandatory to have at least the Kill Bill server or the JVM timezone setting set to 'UTC'. In addition, it is also mandatory to have the Database timezone set to 'UTC'.
 
