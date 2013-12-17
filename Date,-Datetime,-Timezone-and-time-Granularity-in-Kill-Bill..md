@@ -7,7 +7,7 @@ A few general concepts around time in Kill Bill:
 
 ## System Configuration
 
-From an operation point of view, there are different places where timezone may be set:
+From an operation point of view, there are different places where timezone may be set:  
 1. Server on which Kill Bill runs
 2. JVM setting
 3. Database server
