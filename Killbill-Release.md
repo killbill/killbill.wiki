@@ -13,8 +13,8 @@ Summary of the steps (and gottcha) to release Killbill
 
 This will create a tag. 
 
-* Step 3: release perform
-`> mvn release:perform`
+* Step 3: release perform (checkout locally the repo to workaround Github timeouts)
+`> mvn release:perform -DlocalCheckout=true`
 
 If that steps fails, you can restart it by specifying the tag:
 
