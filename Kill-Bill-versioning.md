@@ -26,7 +26,7 @@ The development team uses odd minor numbers for developing new features (0.5.x, 
 | ------- | ----------- |
 | 0.6.x   | Current stable version |
 
-* Stable versions of Kaui are compatible with stable versions of Kill Bill.
+* Stable versions of Kaui are compatible with stable versions of Kill Bill
 
 See our [README](https://github.com/killbill/killbill-admin-ui/blob/master/README.md) for more details on installation and configuration.
 
@@ -47,8 +47,26 @@ See our [README](https://github.com/killbill/killbill-admin-ui-standalone/blob/m
 
 ### Ruby
 
+The development team uses odd minor numbers for developing new features (0.7.x, 0.9.x, etc.). Use only even minor numbers (0.6.x, 0.8.x, etc.) in production.
+
+| Version | Description |
+| ------- | ----------- |
+| 0.7.x   | Current dev version |
+| 0.6.x   | Current stable version |
+
+* Stable versions are compatible with stable versions of Kill Bill
+
 ### Java
+
+The development team uses odd minor numbers for developing new features (0.1.x, 0.3.x, etc.). Use only even minor numbers (0.2.x, 0.4.x, etc.) in production.
+
+| Version | Description |
+| ------- | ----------- |
+| 0.1.x   | Current dev version |
+| 0.0.x   | Current stable version |
+
+* Stable versions are compatible with stable versions of Kill Bill
 
 ## Plugin APIs
 
-* [Javadoc](http://docs.kill-bill.org/javadoc/)
+* Javadocs can be found [here](http://docs.kill-bill.org/javadoc/)
