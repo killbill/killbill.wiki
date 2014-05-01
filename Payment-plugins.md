@@ -1,5 +1,6 @@
 | Gateway  | Plugin        |
 | -------- | ------------- |
+| [BitPay](https://bitpay.com) | https://github.com/killbill/killbill-bitpay-plugin |
 | [Coinbase](https://coinbase.com) | https://github.com/killbill/killbill-coinbase-plugin |
 | [Litle](https://litle.com) | https://github.com/killbill/killbill-litle-plugin |
 | [PayPal](https://paypal.com) | https://github.com/killbill/killbill-paypal-express-plugin |
