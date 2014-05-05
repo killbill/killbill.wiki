@@ -7,4 +7,5 @@
 | [QIWI](https://qiwi.com/) | https://github.com/killbill/killbill-qiwi-plugin |
 | [Recurly](https://recurly.com) | https://github.com/killbill/killbill-recurly-plugin |
 | [Stripe](https://stripe.com) | https://github.com/killbill/killbill-stripe-plugin |
+| [Яндекс](https://money.yandex.ru) | https://github.com/killbill/killbill-yandex-plugin |
 | [Zuora](https://zuora.com) | https://github.com/killbill/killbill-zuora-plugin |
