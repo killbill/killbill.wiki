@@ -1,5 +1,6 @@
 | Gateway  | Plugin        |
 | -------- | ------------- |
+| [Альфа-Банк](https://alfabank.ru) | https://github.com/killbill/killbill-alfabank-plugin |
 | [BitPay](https://bitpay.com) | https://github.com/killbill/killbill-bitpay-plugin |
 | [Coinbase](https://coinbase.com) | https://github.com/killbill/killbill-coinbase-plugin |
 | [Litle](https://litle.com) | https://github.com/killbill/killbill-litle-plugin |
