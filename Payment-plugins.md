@@ -3,7 +3,9 @@
 | [Альфа-Банк](https://alfabank.ru) | https://github.com/killbill/killbill-alfabank-plugin |
 | [BitPay](https://bitpay.com) | https://github.com/killbill/killbill-bitpay-plugin |
 | [Coinbase](https://coinbase.com) | https://github.com/killbill/killbill-coinbase-plugin |
+| [CyberSource](http://www.cybersource.com/) | https://github.com/killbill/killbill-cybersource-plugin |
 | [Litle](https://litle.com) | https://github.com/killbill/killbill-litle-plugin |
+| [Moneris](http://www.moneris.com/) | https://github.com/killbill/killbill-moneris-plugin |
 | [PayPal](https://paypal.com) | https://github.com/killbill/killbill-paypal-express-plugin |
 | [QIWI](https://qiwi.com/) | https://github.com/killbill/killbill-qiwi-plugin |
 | [Recurly](https://recurly.com) | https://github.com/killbill/killbill-recurly-plugin |
