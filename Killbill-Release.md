@@ -45,8 +45,7 @@ Note: ideally we only release from 'master'.
     * If `release:perform` fails because of Sonatype issues during the 'Closing staging repository...' stage, wait between 30 or 40 minutes - the operation should finish in the background. If it doesn't and/or the repository is dropped, try the following switches:
 
       ```
-      mvn -DkeepStagingRepositoryOnFailure=true -DkeepStagingRepositoryOnCloseRuleFailure=true release:perform
-
+      mvn -DkeepStagingRepositoryOnFailure=true -DkeepStagingRepositoryOnCloseRuleFailure=true -DautoReleaseAfterClose=true -DstagingProgressTimeoutMinutes=20 -DconnectionUrl=scm:git:git@github.com:killbill/killbill.git -Dtag=your_tag release:perfom
       ```
 
 * Step 4: Close and release the repo:
