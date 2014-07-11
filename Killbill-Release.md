@@ -42,47 +42,33 @@ Note: ideally we only release from 'master'.
 * Gotchas:
     * If `release:perform` fails because of GitHub timeouts, run `mvn release:perform -DlocalCheckout=true`
     * To re-run a perform of an arbitrary tag: `mvn -DconnectionUrl=scm:git:git@github.com:killbill/killbill.git -Dtag=your_tag release:perform`
-    * If `release:perform` fails because of Sonatype issues during the 'Closing staging repository...' stage, wait between 30 or 40 minutes - the operation should finish in the background. If it doesn't and/or the repository is dropped, try the following switches:
+    * If `release:perform` fails because of Sonatype issues during the 'Closing staging repository...' stage, wait between 30 and 40 minutes - the operation should finish in the background. If it doesn't and/or the repository is dropped, try the following switches:
 
       ```
       mvn -DkeepStagingRepositoryOnFailure=true -DkeepStagingRepositoryOnCloseRuleFailure=true -DautoReleaseAfterClose=true -DstagingProgressTimeoutMinutes=20 -DconnectionUrl=scm:git:git@github.com:killbill/killbill.git -Dtag=your_tag release:perfom
       ```
+    * If the timeout happens during the 'Remote staging repositories are being released...' stage, wait again between 30 and 40 minutes - the operation should finish in the background. If it doesn't, try going to the UI and close it. Note that the `cd target/checkout ; mvn nexus-staging:release -Psonatype-oss-release` step is not required anymore (should happen automatically).
+    * If the release fails with signature errors, e.g.:
 
-* Step 4: Close and release the repo:
-`> cd target/checkout ; mvn nexus-staging:release -Psonatype-oss-release`
-
-This can fail with signature errors, e.g.:
-```
-Waiting for operation to complete.......................................
-
-[ERROR]
-[ERROR] Nexus Staging Rules Failure Report
-[ERROR] ==================================
-[ERROR]
-[ERROR] Repository "comning-1234" failures
-[ERROR]   Rule "signature-staging" failures
-[ERROR]     * Invalid Signature: '/com/ning/billing/killbill-beatrix/0.3.6/killbill-beatrix-0.3.6-tests.jar.asc' is not a valid signature for 'killbill-beatrix-0.3.6-tests.jar'.
-[ERROR]     * Invalid Signature: '/com/ning/billing/killbill-beatrix/0.3.6/killbill-beatrix-0.3.6-test-sources.jar.asc' is not a valid signature for 'killbill-beatrix-0.3.6-test-sources.jar'.
-[ERROR]     * Invalid Signature: '/com/ning/billing/killbill-osgi-bundles-test-payment/0.3.6/killbill-osgi-bundles-test-payment-0.3.6-jar-with-dependencies.jar.asc' is not a valid signature for 'killbill-osgi-bundles-test-payment-0.3.6-jar-with-dependencies.jar'.
-[ERROR]
-[ERROR]
-```
-
-If that happens, keep re-trying the **nexus-staging:release** goal. In my testing, you need **N** numbers of retries, where **N** is the original number of invalid signatures (after each run, you should have less and less errors).
-
-Alternatively, you can follow the steps [here](http://www.sonatype.com/books/nexus-book/reference/staging-sect-managing-staging.html).
-
-If you are having some issues and need to (re) upload the all the artifacts, you can do it manually:
-Go in the checkout/target directory:
-`jar -cvf bundle.jar project.pom project.pom.asc project.jar project.jar.asc ....`
-
-where project is the name of your repo and include as many artifact with their signature as you have.
-
-Then you need to go under 'Staging Upload' and select 'Upload Mode' = 'Artifact Bundle', and select the bundle you just created.
+      ```
+      Waiting for operation to complete.......................................
+      
+      [ERROR]
+      [ERROR] Nexus Staging Rules Failure Report
+      [ERROR] ==================================
+      [ERROR]
+      [ERROR] Repository "comning-1234" failures
+      [ERROR]   Rule "signature-staging" failures
+      [ERROR]     * Invalid Signature: '/com/ning/billing/killbill-beatrix/0.3.6/killbill-beatrix-0.3.6-tests.jar.asc' is not a valid signature for 'killbill-beatrix-0.3.6-tests.jar'.
+      [ERROR]     * Invalid Signature: '/com/ning/billing/killbill-beatrix/0.3.6/killbill-beatrix-0.3.6-test-sources.jar.asc' is not a valid signature for 'killbill-beatrix-0.3.6-test-sources.jar'.
+      [ERROR]     * Invalid Signature: '/com/ning/billing/killbill-osgi-bundles-test-payment/0.3.6/killbill-osgi-bundles-test-payment-0.3.6-jar-with-dependencies.jar.asc' is not a valid signature for 'killbill-osgi-bundles-test-payment-0.3.6-jar-with-dependencies.jar'.
+      [ERROR]
+      [ERROR]
+      ```
+    keep re-trying to close (maybe try the **nexus-staging:release** goal manually). In my testing, you need **N** numbers of retries, where **N** is the original number of invalid signatures (after each run, you should have less and less errors). Alternatively, you can follow the steps [here](http://www.sonatype.com/books/nexus-book/reference/staging-sect-managing-staging.html). If you are having some issues and need to (re) upload the all the artifacts, you can do it manually: go in the checkout/target directory and run `jar -cvf bundle.jar project.pom project.pom.asc project.jar project.jar.asc ....` where project is the name of your repo and include as many artifact with their signature as you have. Then you need to go under 'Staging Upload' and select 'Upload Mode' = 'Artifact Bundle', and select the bundle you just created.
 
 
-
-# Pre-requisites 
+# Pre-requisites
 
 [maven tips for github](http://www.sonatype.com/people/2009/09/maven-tips-and-tricks-using-github/)
 
