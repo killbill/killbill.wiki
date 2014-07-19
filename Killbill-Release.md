@@ -67,6 +67,10 @@ Note: ideally we only release from 'master'.
       ```
     keep re-trying to close (maybe try the **nexus-staging:release** goal manually). In my testing, you need **N** numbers of retries, where **N** is the original number of invalid signatures (after each run, you should have less and less errors). Alternatively, you can follow the steps [here](http://www.sonatype.com/books/nexus-book/reference/staging-sect-managing-staging.html). If you are having some issues and need to (re) upload the all the artifacts, you can do it manually: go in the checkout/target directory and run `jar -cvf bundle.jar project.pom project.pom.asc project.jar project.jar.asc ....` where project is the name of your repo and include as many artifact with their signature as you have. Then you need to go under 'Staging Upload' and select 'Upload Mode' = 'Artifact Bundle', and select the bundle you just created.
 
+An example of a script to generate the bundle.jar for each module, which can then be updated later by hand:
+
+`for m in platform-api base lifecycle osgi-api osgi osgi-bundles platform-test server; do RES=""; cd $m/target; for i in `ls | grep asc`; do base=`echo $i | sed s/.asc//`; RES="$RES $base $base.asc"; done; rm -f bundle.jar; jar -cvf bundle.jar $RES;  cd ../..; done`
+
 
 # Pre-requisites
 
