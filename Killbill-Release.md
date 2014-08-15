@@ -17,6 +17,7 @@ Note: ideally we only release from 'master'.
   * To release, in each Java repo: `mvn release:clean ; mvn release:prepare ; mvn release:perform`
   * The order of release is:
     * killbill-oss-parent
+    * killbill-commons
     * killbill-api
     * killbill-plugin-api
     * killbill-plugin-framework-ruby (with code regenerated)
