@@ -1,0 +1,47 @@
+## Redirect plugin logs to a different file
+
+```
+<configuration>
+    <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+        <filter class="ch.qos.logback.core.filter.EvaluatorFilter">
+            <evaluator name="loggingTaskEval">
+                <expression>
+                    message.contains("[cybersource-plugin]")
+                </expression>
+            </evaluator>
+            <OnMatch>DENY</OnMatch>
+        </filter>
+        <encoder>
+            <pattern>%date [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <appender name="CYBERSOURCE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <filter class="ch.qos.logback.core.filter.EvaluatorFilter">
+            <evaluator name="loggingTaskEval">
+                <expression>
+                    message.contains("[cybersource-plugin]")
+                </expression>
+            </evaluator>
+            <OnMismatch>DENY</OnMismatch>
+        </filter>
+        <file>${LOGS_DIR:-./logs}/cybersource.out</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>${LOGS_DIR:-./logs}/cybersource-%d{yyyy-MM-dd}.%i.out.gz</fileNamePattern>
+            <maxHistory>3</maxHistory>
+            <cleanHistoryOnStart>true</cleanHistoryOnStart>
+            <timeBasedFileNamingAndTriggeringPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP">
+                <maxFileSize>100MB</maxFileSize>
+            </timeBasedFileNamingAndTriggeringPolicy>
+        </rollingPolicy>
+        <encoder>
+            <pattern>%date [%thread] %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <root level="INFO">
+       <appender-ref ref="STDOUT" />
+       <appender-ref ref="CYBERSOURCE" />
+    </root>
+</configuration>
+```
