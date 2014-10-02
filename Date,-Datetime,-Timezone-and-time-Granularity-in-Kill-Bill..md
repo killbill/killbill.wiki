@@ -5,6 +5,13 @@ A few general concepts around time in Kill Bill:
 * Each account in Kill Bill has a default timezone and that timezone is used throughout the system to be able to convert a DateTime into a Date into the account Timezone.
 * Kill Bill will internally use UTC for all its Datetime manipulation, but any Date information is interpreted as a Date in the account timezone.
 
+
+## Mysql Date, DateTime, Timestamp
+
+* Datetime: Storing a date value into a mysql Datetime field is independent of the mysql time_zone. It is stored as a UTC value, and the selected value is always the same, regardless of the mysql timezone.
+* Timestamp: Storing a date value into a mysql Timestamp field is dependent of the mysql time_zone. For instance storing the timestamp associated with '2014-10-01T22:43:56.000Z' (1412203436000) into a store configured in PDT (-7), will result in a date of '2014-10-02T05:43:56.000Z'. When selecting the value in the PDT timezone, one will see '2014-10-01 22:43:56', and is switching the time_zone to 'UTC', one will see '2014-10-02T05:43:56.000Z'.
+
+
 ## System Configuration
 
 From an operation point of view, there are different places where timezone may be set:  
