@@ -16,3 +16,8 @@ The following blog posts can help provide more context on the Kill Bill architec
 
 
 ### Ecosystem
+
+* https://github.com/killbill/killbill-integration-tests: each repository contains its own test suits, from unit tests to functional tests (with and without a persistent layer), as well as end-to-end tests (see the `beatrix` and `profiles/killbill` tests in the main killbill repo). The killbill-integration-tests repo adds another set of tests which focus on long running scenarii against a running Kill Bill server. This also gives you a base framework to develop your own tests, to verify the integration of Kill Bill in your environment and make sure it follows your business rules.
+* https://github.com/killbill/killbill-client-java, https://github.com/killbill/killbill-client-ruby, etc. provide clients for the HTTP API in various languages.
+* https://github.com/killbill/killbill-stripe-plugin, https://github.com/killbill/killbill-paypal-express-plugin, etc. provide integration with payment gateways (payment plugins).
+* https://github.com/killbill/killbill-logging-plugin, https://github.com/killbill/killbill-analytics-plugin, etc. provide additional functionality (notification plugins).
