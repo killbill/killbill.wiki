@@ -82,9 +82,17 @@ echo 1 > /proc/sys/net/ipv4/tcp_tw_reuse
 * Make sure to allocate enough database (`org.killbill.dao.maxActive`) and plugin (`org.killbill.payment.plugin.threads.nb`) threads. Check your container thread pool too (e.g. `conf/server.xml` for Tomcat)
 * Use tools like Siege (http://www.joedog.org/siege-home/) to verify your basic setup: `siege -b -t30S -c100 http://127.0.0.1:8080/1.0/kb/test/clock` should yield at least 5k req./s.
 
-# Simple load testing script
+# Performance and Load Tests
 
-Use GNU parallel:
+## Integration Tests
+
+The integration test repo (https://github.com/killbill/killbill-integration-tests) allows to run load tests against a running instance of killbill. The [README](https://github.com/killbill/killbill-integration-tests/blob/master/README.md) has a section to explain how they work.
+
+Note: It is difficult to rely on single process MT threaded ruby script to generate enough load.
+
+## GNU parallel :Simple load testing script
+
+Another way to generate load is to rely on `GNU parallel`:
 
 ```
 seq 0 500 | parallel -j35 --no-notice -u ./perf_test.sh
