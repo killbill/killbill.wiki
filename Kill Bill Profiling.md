@@ -86,7 +86,7 @@ echo 1 > /proc/sys/net/ipv4/tcp_tw_reuse
 
 ## Integration Tests
 
-The integration test repo (https://github.com/killbill/killbill-integration-tests) allows to run load tests against a running instance of killbill. The [README](https://github.com/killbill/killbill-integration-tests/blob/master/README.md) has a section to explain how they work.
+The integration [integration test repo](https://github.com/killbill/killbill-integration-tests) allows to run load tests against a running instance of killbill. The [README](https://github.com/killbill/killbill-integration-tests/blob/master/README.md) has a section to explain how they work.
 
 Note: It is difficult to rely on single process MT threaded ruby script to generate enough load.
 
