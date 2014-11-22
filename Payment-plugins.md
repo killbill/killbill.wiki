@@ -6,6 +6,7 @@
 | [Braintree](https://www.braintreepayments.com/) | _in progress_ |
 | [Coinbase](https://coinbase.com) | https://github.com/killbill/killbill-coinbase-plugin |
 | [CyberSource](http://www.cybersource.com/) | https://github.com/killbill/killbill-cybersource-plugin |
+| [e4](https://www.firstdata.com/en_us/home.html) (FirstData) | https://github.com/killbill/killbill-firstdata-e4-plugin |
 | [Litle](https://litle.com) (Vantiv) | https://github.com/killbill/killbill-litle-plugin |
 | [Moneris](http://www.moneris.com/) | https://github.com/killbill/killbill-moneris-plugin |
 | [PayPal](https://paypal.com) | https://github.com/killbill/killbill-paypal-express-plugin |
