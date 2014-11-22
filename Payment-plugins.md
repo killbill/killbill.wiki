@@ -1,5 +1,6 @@
 | Gateway  | Plugin        |
 | -------- | ------------- |
+| [Adyen](https://www.adyen.com/home/) | https://github.com/killbill/killbill-adyen-plugin |
 | [Альфа-Банк](https://alfabank.ru) | https://github.com/killbill/killbill-alfabank-plugin |
 | [BitPay](https://bitpay.com) | https://github.com/killbill/killbill-bitpay-plugin |
 | [Beanstream](http://www.beanstream.com/home/) | _in progress_ |
