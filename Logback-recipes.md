@@ -1,3 +1,7 @@
+## Mask PANs
+
+See https://github.com/esamson/logback-luhn-mask.
+
 ## Redirect plugin logs to a different file
 
 ```
