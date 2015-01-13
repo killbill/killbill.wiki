@@ -2,16 +2,16 @@
 
 ## Database Changes
 
-Commit `76d1b721793a031de7d32f77b18c2bfa8690c3b9`
+* Update Table tenant_kvs to update length of two fields-- see commit `76d1b721793a031de7d32f77b18c2bfa8690c3b9`:
+
 ````
-Table tenant_kvs:
 tenant_key varchar(64) -> varchar(256)
 tenant_value varchar(1024) -> mediumtext
 ```
 
-Commit `e75130bba3d1d10c1e60f656056f0cf84d623a6c`
+* Create New Table `tenant_broadcasts`-- see commit `e75130bba3d1d10c1e60f656056f0cf84d623a6c`:
+
 ````
-New Table tenant_broadcasts:
 CREATE TABLE tenant_broadcasts (
    record_id int(11) unsigned NOT NULL AUTO_INCREMENT,
    id char(36) NOT NULL,
