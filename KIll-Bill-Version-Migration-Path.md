@@ -1,15 +1,17 @@
 # Moving from 0.12.x -> 0.13.x
 
+The main changes regard the tenants tables, to better support multi-tenant environments.
+
 ## Database Changes
 
-* Update Table tenant_kvs to update length of two fields-- see commit `76d1b721793a031de7d32f77b18c2bfa8690c3b9`:
+* Update Table tenant_kvs to update length of two fields -- see commit [76d1b72](https://github.com/killbill/killbill/commit/76d1b721793a031de7d32f77b18c2bfa8690c3b9):
 
 ````
 tenant_key varchar(64) -> varchar(256)
 tenant_value varchar(1024) -> mediumtext
 ```
 
-* Create New Table `tenant_broadcasts`-- see commit `e75130bba3d1d10c1e60f656056f0cf84d623a6c`:
+* Create New Table `tenant_broadcasts` -- see commit [e75130b](https://github.com/killbill/killbill/commit/e75130bba3d1d10c1e60f656056f0cf84d623a6c):
 
 ````
 CREATE TABLE tenant_broadcasts (
