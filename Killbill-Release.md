@@ -11,6 +11,11 @@ Note: ideally we only release from 'master'.
      ```
      git log $(git describe --tags $(git rev-list --tags --max-count=1))..
      ```
+  * Update the [migration](https://github.com/killbill/killbill/wiki/KIll-Bill-Version-Migration-Path) page if needed. You can get all the SQL changes since the latest tag via:
+
+     ```
+     find . -type f -name *.sql | grep -v target | tr '\n' ' ' | xargs git log $(git describe --tags $(git rev-list --tags --max-count=1))..
+     ```
   * All tests, fast and slow, should pass: run `mvn clean install -Pmysql` in all repos
 
 * Step 2: Release
