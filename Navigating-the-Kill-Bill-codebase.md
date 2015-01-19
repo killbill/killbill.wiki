@@ -10,9 +10,9 @@ It can be quite daunting to start poking around the Kill Bill codebase, as the c
 
 The following blog posts can help provide more context on the Kill Bill architecture:
 
-* http://thekillbillstory.wordpress.com/2014/01/10/kill-bill-billing-system-architecture/
-* http://thekillbillstory.wordpress.com/2014/01/11/kill-bill-plugins-architecture/
-* http://thekillbillstory.wordpress.com/2013/07/11/persistent-bus-in-kill-bill/
+* http://killbill.io/blog/kill-bill-billing-system-architecture/
+* http://killbill.io/blog/kill-bill-plugins-architecture/
+* http://killbill.io/blog/persistent-bus-in-kill-bill/
 
 
 ### Ecosystem
