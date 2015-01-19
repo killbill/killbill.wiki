@@ -27,6 +27,8 @@ For help, reach out to our [mailing-list](https://groups.google.com/forum/#!foru
 ## Plugins
 
 * [[Payment plugins]]
+* [Writing Ruby plugins](https://github.com/killbill/killbill-plugin-framework-ruby/blob/master/README.md)
+* [Ruby plugins snippets](https://github.com/killbill/killbill-plugin-framework-ruby/wiki/Snippets)
 
 ## Development
 
