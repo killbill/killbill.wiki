@@ -1,0 +1,1 @@
+[Blog](http://killbill.io/blog/) | [Twitter @killbillio](https://twitter.com/#!/killbillio) | [Mailing-list](https://groups.google.com/forum/#!forum/killbilling-users)
