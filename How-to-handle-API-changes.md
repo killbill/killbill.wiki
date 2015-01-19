@@ -26,8 +26,8 @@ There is a [config directory](https://github.com/killbill/killbill-plugin-framew
 In addition to re-generating the models, one must also:
 * Update killbill.rb to update the IMPORT_KILLBILL_APIS if needed
 * Update the OSGI import/export mechanism in killbill:
-    * [OSGIConfig](https://github.com/killbill/killbill/blob/master/util/src/main/java/com/ning/billing/util/config/OSGIConfig.java)
-    * [pom.xml for jruby](https://github.com/killbill/killbill/blob/master/osgi-bundles/bundles/jruby/pom.xml) 
+    * [OSGIConfig](https://github.com/killbill/killbill-platform/blob/master/osgi/src/main/java/org/killbill/billing/osgi/config/OSGIConfig.java)
+    * [pom.xml for jruby](https://github.com/killbill/killbill-platform/blob/master/osgi-bundles/bundles/jruby/pom.xml) 
 * Then once the killbill-plugin-framework-ruby, all the plugins should be updated with the new base killbill-plugin-framework-ruby, retested and released
 
 ## Client API
