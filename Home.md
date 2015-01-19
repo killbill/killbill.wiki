@@ -1,4 +1,4 @@
-Kill Bill user guides are available on [GitHub](https://github.com/killbill/killbill-docs).
+Kill Bill user guides are available in the [killbill-docs](https://github.com/killbill/killbill-docs) repo.
 
 ## Deployment
 
