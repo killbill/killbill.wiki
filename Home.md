@@ -1,5 +1,7 @@
 Kill Bill user guides are available in the [killbill-docs](https://github.com/killbill/killbill-docs) repo.
 
+For help, reach out to our [mailing-list](https://groups.google.com/forum/#!forum/killbilling-users).
+
 ## Deployment
 
 * [[How to package Kill Bill with plugins]]
