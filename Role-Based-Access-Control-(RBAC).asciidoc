@@ -1,3 +1,5 @@
+See also this http://killbill.io/blog/multi-tenancy-authorization/[blog post] for an overview of the feature in Kill Bill and Kaui.
+
 == Multi-Tenancy vs RBAC
 
 Kill Bill supports multi-tenancy as well as RBAC: you can configure to use one or the other, or both. RBAC is defined per tenant when multi-tenancy is enabled.
