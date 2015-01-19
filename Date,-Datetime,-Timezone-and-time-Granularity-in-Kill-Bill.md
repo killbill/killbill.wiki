@@ -21,9 +21,9 @@ From an operation point of view, there are different places where timezone may b
 
 It is required to have Kill Bill runs in UTC for correct serialization of DateTime/LocalDate. Actually in java there is not UTC timezone setting but instead 'GMT'. In a first approximation we will consider those identical, even though they are not and could lead to some rare issues.
 
-When Kill Bill starts, it will override the default timeone if this one was specified as a system property with something different than GMT. The code will log a WARN message and proceed to do so, to avoid issues later down the road.
+When Kill Bill starts, it will override the default timezone if this one was specified as a system property with something different than GMT. The code will log a WARN message and proceed to do so, to avoid issues later down the road.
 
-## [REST APIs](http://docs.kill-bill.org/userguide.html#_rest_api)
+## [REST APIs](http://killbill.io/api/)
 
 KB APIs that accept dates as an argument will allow for the following:
 * A fully qualified Datetime (a point in time).
