@@ -30,7 +30,7 @@ CREATE INDEX tenant_broadcasts_key ON tenant_broadcasts(tenant_record_id);
 
 ## EhCache Configuration Changes
 
-We need to add new entries in the  file:
+We need to add new entries in the  file :
 
 ```
     <cache name="tenant-catalog"
