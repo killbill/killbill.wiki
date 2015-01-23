@@ -59,3 +59,7 @@ We need to add new entries in the  file [ehcache.xml](https://github.com/killbil
                 properties=""/>
     </cache>
 ```
+
+## JAX-RS API changes
+
+* `OverdueStateJson#daysBetweenPaymentRetries` is now an array instead of String
