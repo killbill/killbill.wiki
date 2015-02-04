@@ -21,6 +21,7 @@ For help, reach out to our [mailing-list](https://groups.google.com/forum/#!foru
 ### Releases
 
 * [[Killbill Release]]
+* [[GitHub release notes template]]
 * [[Kill Bill versioning]]
 * [[How to handle API changes]]
 
