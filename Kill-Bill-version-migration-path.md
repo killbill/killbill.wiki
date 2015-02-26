@@ -28,6 +28,11 @@ CREATE TABLE tenant_broadcasts (
 CREATE INDEX tenant_broadcasts_key ON tenant_broadcasts(tenant_record_id);
 ```
 
+* Re-add the AUTO_INCREMENT to the bus_events_history, bus_ext_events_history tables (https://github.com/killbill/killbill-commons/commit/4b9b9fa439280fe2a9a1cc56b78df195a1f23a80)
+```
+ALTER TABLE bus_events_history CHANGE record_id record_id int(11) unsigned NOT NULL AUTO_INCREMENT;
+ALTER TABLE bus_ext_events_history CHANGE record_id record_id int(11) unsigned NOT NULL AUTO_INCREMENT;
+```
 ## EhCache Configuration Changes
 
 We need to add new entries in the  file [ehcache.xml](https://github.com/killbill/killbill/blob/master/util/src/main/resources/ehcache.xml):
