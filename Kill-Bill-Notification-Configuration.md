@@ -22,7 +22,7 @@ The bus event can be run in multiple modes (instanceName below is either main or
 In a cloud environment, where nodes are more prone to appear and disappear, the following choices are available:
 
 1. Use the **Polling mode**, that is, the default configuration (polling mode and non sticky)
-2. Use the sticky property, either by still relying on *Polling mode* or leveraging the *BlockingQueue mode*:
+2. Use the sticky property, either by still relying on **Polling mode** or leveraging the **BlockingQueue mode**:
 
 * Each instance can be started with a specific system property `org.killbill.queue.creator.name=<MY_VIRTUAL_INSTANCE_NAME>`, which overrides the `creating_owner` value string associated with each entry which defaults to the hostname of the machine. When using that property, an instnace that restarts on a different node but with the same property the system will continue to work,
 
