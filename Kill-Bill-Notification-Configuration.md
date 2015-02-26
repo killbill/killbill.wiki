@@ -60,4 +60,4 @@ There future notifications also rely on two tables: The `notifications` and `not
 
 ## Configuration
 
-The [properties](https://github.com/killbill/killbill-commons/blob/master/queue/src/main/java/org/killbill/notificationq/api/NotificationQueueConfig.java) are very similar to the one described for the bus. Their root prefix is ''org.killbill.notificationq.main.*'.
+The [properties](https://github.com/killbill/killbill-commons/blob/master/queue/src/main/java/org/killbill/notificationq/api/NotificationQueueConfig.java) are very similar to the one described for the bus. Their root prefix is 'org.killbill.notificationq.main.*'.
