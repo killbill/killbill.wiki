@@ -9,6 +9,7 @@ For help, reach out to our [mailing-list](https://groups.google.com/forum/#!foru
 * [[Logback recipes]]
 * [[Nagios monitoring]]
 * [[Useful queries]]
+* [[Kill Bill Notification Configuration]]
 
 ## Kill Bill internals
 
