@@ -2,6 +2,18 @@ Kill Bill user guides are available in the [killbill-docs](https://github.com/ki
 
 For help, reach out to our [mailing-list](https://groups.google.com/forum/#!forum/killbilling-users).
 
+## Documentation
+
+* [Kill Bill Platform manual](http://killbill.io/userguide/platform-userguide/)
+* [Subscription Billing manual](http://killbill.io/userguide/subscriptions-userguide/)
+* [Payments Platform manual](http://killbill.io/userguide/payments-userguide/)
+* [Tutorials](http://killbill.io/tutorials/)
+* [Screencasts](https://www.youtube.com/channel/UChXICgGipKvJbtzKfM1SNoQ)
+* [Features list](http://killbill.io/features)
+* [FAQ](http://killbill.io/faq)
+* [API reference](http://killbill.io/api)
+* [Downloads](http://killbill.io/downloads)
+
 ## Deployment
 
 * [[How to package Kill Bill with plugins]]
