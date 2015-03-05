@@ -8,7 +8,7 @@ If you are passing PANs via plugin properties, make sure to disable query parame
 
 ```
 <configuration>
-    <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+    <appender name="MAIN" class="ch.qos.logback.core.rolling.RollingFileAppender">
         <filter class="ch.qos.logback.core.filter.EvaluatorFilter">
             <evaluator name="loggingTaskEval">
                 <expression>
@@ -17,6 +17,15 @@ If you are passing PANs via plugin properties, make sure to disable query parame
             </evaluator>
             <OnMatch>DENY</OnMatch>
         </filter>
+        <file>${LOGS_DIR:-./logs}/killbill.out</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>${LOGS_DIR:-./logs}/killbill-%d{yyyy-MM-dd}.%i.out.gz</fileNamePattern>
+            <maxHistory>3</maxHistory>
+            <cleanHistoryOnStart>true</cleanHistoryOnStart>
+            <timeBasedFileNamingAndTriggeringPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP">
+                <maxFileSize>100MB</maxFileSize>
+            </timeBasedFileNamingAndTriggeringPolicy>
+        </rollingPolicy>
         <encoder>
             <pattern>%date [%thread] %-5level %logger{36} - %msg%n</pattern>
         </encoder>
@@ -46,7 +55,7 @@ If you are passing PANs via plugin properties, make sure to disable query parame
     </appender>
 
     <root level="INFO">
-       <appender-ref ref="STDOUT" />
+       <appender-ref ref="MAIN" />
        <appender-ref ref="CYBERSOURCE" />
     </root>
 </configuration>
