@@ -146,7 +146,7 @@ echo "===> Finished $iteration_id"
 ### Logs
 
 ```
-tail -f killbill.out | grep -iE 'ERR|WARN|TestResource|Clock
+tail -f killbill.out | grep -iE 'ERR|WARN|TestResource|Clock'
 ```
 
 ### Stack traces
