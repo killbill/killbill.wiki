@@ -143,6 +143,12 @@ echo "===> Finished $iteration_id"
 
 ## Getting data out of Kill Bill
 
+### Logs
+
+```
+tail -f killbill.out | grep -iE 'ERR|WARN|TestResource|Clock
+```
+
 ### Stack traces
 
 Use [mjprof](https://github.com/AdoptOpenJDK/mjprof):
