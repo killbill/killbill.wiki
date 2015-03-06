@@ -90,7 +90,7 @@ The integration [integration test repo](https://github.com/killbill/killbill-int
 
 Note: It is difficult to rely on single process MT threaded ruby script to generate enough load.
 
-## GNU parallel :Simple load testing script
+## GNU parallel: simple load testing script
 
 Another way to generate load is to rely on `GNU parallel`:
 
@@ -139,4 +139,14 @@ curl  \
      "http://127.0.0.1:8080/1.0/kb/accounts/${account_id}/payments" > /dev/null 2>&1
 
 echo "===> Finished $iteration_id"
+```
+
+## Getting data out of Kill Bill
+
+### Stack traces
+
+Use [mjprof](https://github.com/AdoptOpenJDK/mjprof):
+
+```
+java -jar target/mjprof-1.0.jar jmx/127.0.0.1:8989/.ncontains/name,RMI TCP/.ncontains/name,RMI Reaper/.ncontains/name,RMI RenewClean/.ncontains/name,RMI Scheduler/.ncontains/name,jruby-restarter/.ncontains/name,com.google.inject.internal.util.$Finalizer/.ncontains/name,Finalizer/.ncontains/name,Reference/.ncontains/name,FelixStartLevel/.ncontains/name,FelixDispatchQueue/.ncontains/name,http-nio-8080/.ncontains/name,Abandoned connection cleanup thread/.ncontains/name,CM Event Dispatcher/.ncontains/name,CM Configuration Updater/.ncontains/name,SCR Component Actor/.ncontains/name,Timer-/.ncontains/name,telnetconsole.Listener/.ncontains/name,O worker /.ncontains/name,O boss /.ncontains/name,NioBlockingSelector/.ncontains/name,Signal Dispatcher/.ncontains/name,main/.ncontains/name,JMX server connection timeout/.ncontains/state,WAITING/.sort/state/
 ```
