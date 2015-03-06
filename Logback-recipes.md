@@ -1,3 +1,5 @@
+Note: if you are using Tomcat, `CATALINA_BASE/logs/catalina.out` does not rotate. Make sure to make your main appender `ch.qos.logback.core.rolling.RollingFileAppender` instead of the default `ch.qos.logback.core.ConsoleAppender` (`STDOUT`/`STDERR` is redirected to `CATALINA_BASE/logs/catalina.out`). Make sure also to install both the [Felix Log bundle](http://felix.apache.org/downloads.cgi) and the [Kill Bill Log bundle](https://github.com/killbill/killbill-platform/tree/master/osgi-bundles/bundles/logger) in your `platform` directory (`/var/tmp/bundles/platform` by default), otherwise OSGI logs (including from JRuby plugins) will end up in `STDOUT`/`STDERR` (hence in `CATALINA_BASE/logs/catalina.out`). Both bundles are included in the [defaultbundles package](https://github.com/killbill/killbill-platform/tree/master/osgi-bundles/defaultbundles).
+
 ## Mask PANs
 
 See https://github.com/esamson/logback-luhn-mask.
