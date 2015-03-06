@@ -47,3 +47,8 @@ For help, reach out to our [mailing-list](https://groups.google.com/forum/#!foru
 ## Development
 
 * [[Getting started with Killbill and OSGI]]
+
+## Tips & Tricks
+
+* [[MySQL tips]]
+* [[JMeter setup]]
