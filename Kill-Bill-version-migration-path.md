@@ -17,8 +17,11 @@ tenant_value varchar(1024) -> mediumtext
 CREATE TABLE tenant_broadcasts (
    record_id int(11) unsigned NOT NULL AUTO_INCREMENT,
    id char(36) NOT NULL,
+   target_record_id int(11) unsigned,
+   target_table_name varchar(50) NOT NULL,
    tenant_record_id int(11) unsigned NOT NULL,
    type varchar(64) NOT NULL,
+   user_token char(36),
    created_date datetime NOT NULL,
    created_by varchar(50) NOT NULL,
    updated_date datetime DEFAULT NULL,
@@ -63,6 +66,20 @@ We need to add new entries in the  file [ehcache.xml](https://github.com/killbil
                 class="org.killbill.billing.util.cache.ExpirationListenerFactory"
                 properties=""/>
     </cache>
+
+    <cache name="tenant-kv"
+           maxElementsInMemory="1000"
+           maxElementsOnDisk="0"
+           overflowToDisk="false"
+           diskPersistent="false"
+           memoryStoreEvictionPolicy="LFU"
+           statistics="true"
+            >
+        <cacheEventListenerFactory
+                class="org.killbill.billing.util.cache.ExpirationListenerFactory"
+                properties=""/>
+    </cache>
+
 ```
 
 ## JAX-RS API changes
