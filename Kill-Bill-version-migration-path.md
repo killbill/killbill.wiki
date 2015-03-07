@@ -84,6 +84,11 @@ We need to add new entries in the  file [ehcache.xml](https://github.com/killbil
 
 ## [API Changes](https://github.com/killbill/killbill-api/compare/215dfdf7a7804600823231c3f51dad41156cff97...HEAD)
 
+TODO: Materialize Summary
+
+## [Plugin API Changes](https://github.com/killbill/killbill-plugin-api/compare/246f1c9c08a91bfa1e1b6584e0a1e1fae0b5f4da...HEAD)
+
+TODO: Materialize Summary
 
 ## JAX-RS API changes
 
