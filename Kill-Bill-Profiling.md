@@ -82,6 +82,7 @@ echo 1 > /proc/sys/net/ipv4/tcp_tw_reuse
 * Make sure to allocate enough database (`org.killbill.dao.maxActive`) and plugin (`org.killbill.payment.plugin.threads.nb`) threads. Check your container thread pool too (e.g. `conf/server.xml` for Tomcat)
 * Use tools like Siege (http://www.joedog.org/siege-home/) to verify your basic setup: `siege -b -t30S -c100 http://127.0.0.1:8080/1.0/kb/test/clock` should yield at least 5k req./s.
 * If Shiro is spending too many CPU cycles for authentication, lower the default number of iterations (e.g. `org.killbill.server.multitenant.hash_iterations=2000`).
+* When using YourKit, turn off probes (especially the database ones). They cause a significant slowdown.
 
 # Performance and Load Tests
 
