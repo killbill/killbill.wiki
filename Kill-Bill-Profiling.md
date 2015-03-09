@@ -81,6 +81,8 @@ echo 1 > /proc/sys/net/ipv4/tcp_tw_reuse
 * On the server side, check the expected concurrency level by watching the number of sockets in `ESTABLISHED` (`watch 'netstat -an | grep 8080 | grep EST | wc -l'`)
 * Make sure to allocate enough database (`org.killbill.dao.maxActive`) and plugin (`org.killbill.payment.plugin.threads.nb`) threads. Check your container thread pool too (e.g. `conf/server.xml` for Tomcat)
 * Use tools like Siege (http://www.joedog.org/siege-home/) to verify your basic setup: `siege -b -t30S -c100 http://127.0.0.1:8080/1.0/kb/test/clock` should yield at least 5k req./s.
+* If Shiro is spending too many CPU cycles for authentication, lower the default number of iterations (e.g. `org.killbill.server.multitenant.hash_iterations=2000`).
+* 
 
 # Performance and Load Tests
 
@@ -95,7 +97,7 @@ Note: It is difficult to rely on single process MT threaded ruby script to gener
 Another way to generate load is to rely on `GNU parallel`:
 
 ```
-seq 0 500 | parallel -j35 --no-notice -u ./perf_test.sh
+seq 0 500 | parallel -j10 --no-notice -u ./perf_test.sh
 ```
 
 Where `perf_test.sh` is:
@@ -140,6 +142,8 @@ curl  \
 
 echo "===> Finished $iteration_id"
 ```
+
+Note that on a single machine, this client-side script will most likely be the bottleneck (spawning the processes take too much time). Use [JMeter](http://jmeter.apache.org/) instead.
 
 ## Getting data out of Kill Bill
 
