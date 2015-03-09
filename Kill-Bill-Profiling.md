@@ -143,7 +143,7 @@ curl  \
 echo "===> Finished $iteration_id"
 ```
 
-Note that on a single machine, this client-side script will most likely be the bottleneck (spawning the processes take too much time). Use [JMeter](http://jmeter.apache.org/) instead.
+Note that on a single machine, this client-side script will most likely be the bottleneck (spawning the processes takes too much time). Use [JMeter](http://jmeter.apache.org/) instead.
 
 ## Getting data out of Kill Bill
 
