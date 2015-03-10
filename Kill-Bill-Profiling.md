@@ -84,6 +84,7 @@ echo 1 > /proc/sys/net/ipv4/tcp_tw_reuse
 * If Shiro is spending too many CPU cycles for authentication, lower the default number of iterations (e.g. `org.killbill.server.multitenant.hash_iterations=2000`).
 * Make sure to bump the number of plugin threads (`org.killbill.payment.plugin.threads.nb`) and database connections (`org.killbill.dao.maxActive` / `org.killbill.billing.osgi.dao.maxActive`) - defaults are conservatively low.
 * When using YourKit, turn off probes (especially the database ones). They cause a significant slowdown.
+* Allow a warm-up period, before starting a full test, to avoid contention in the JRuby JIT.
 
 # Performance and Load Tests
 
