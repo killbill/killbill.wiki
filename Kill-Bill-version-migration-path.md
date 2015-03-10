@@ -90,6 +90,10 @@ TODO: Materialize Summary
 
 TODO: Materialize Summary
 
+## Plugin config changes
+
+No need to specify a `:database` section in plugin yaml configuration files, sane defaults will be set. Make sure to delete your current configuration to leverage performance tweaks.
+
 ## JAX-RS API changes
 
 * `OverdueStateJson#daysBetweenPaymentRetries` is now an array instead of String
