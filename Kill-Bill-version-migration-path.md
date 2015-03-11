@@ -7,8 +7,8 @@ The main changes regard the tenants tables, to better support multi-tenant envir
 * Update Table tenant_kvs to update length of two fields -- see commits [76d1b72](https://github.com/killbill/killbill/commit/76d1b721793a031de7d32f77b18c2bfa8690c3b9) and [c0e86bd](https://github.com/killbill/killbill/commit/c0e86bda9abd4f2254943292e236d237e02ad020):
 
 ````
-tenant_key varchar(64) -> varchar(255)
-tenant_value varchar(1024) -> mediumtext
+alter table tenant_kvs change tenant_key tenant_key varchar(255) not null;
+alter table tenant_kvs change tenant_value tenant_key mediumtext not null;
 ```
 
 * Create New Table `tenant_broadcasts` -- see commit [e75130b](https://github.com/killbill/killbill/commit/e75130bba3d1d10c1e60f656056f0cf84d623a6c):
