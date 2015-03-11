@@ -8,7 +8,7 @@ The main changes regard the tenants tables, to better support multi-tenant envir
 
 ````
 alter table tenant_kvs change tenant_key tenant_key varchar(255) not null;
-alter table tenant_kvs change tenant_value tenant_key mediumtext not null;
+alter table tenant_kvs change tenant_value tenant_value mediumtext not null;
 ```
 
 * Create New Table `tenant_broadcasts` -- see commit [e75130b](https://github.com/killbill/killbill/commit/e75130bba3d1d10c1e60f656056f0cf84d623a6c):
