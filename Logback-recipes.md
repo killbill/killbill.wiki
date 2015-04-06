@@ -2,7 +2,7 @@ Note: if you are using Tomcat, `CATALINA_BASE/logs/catalina.out` does not rotate
 
 ## Mask PANs
 
-See https://github.com/esamson/logback-luhn-mask.
+Use the converter class `org.killbill.billing.server.log.obfuscators.ObfuscatorConverter`.
 
 If you are passing PANs via plugin properties, make sure to disable query parameters logging in Tomcat. Use the following `org.apache.catalina.valves.AccessLogValve` pattern: `%h %l %u %t &quot;%m %U&quot; %s %b %D`.
 
