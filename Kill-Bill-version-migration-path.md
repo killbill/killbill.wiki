@@ -80,6 +80,19 @@ We need to add new entries in the  file [ehcache.xml](https://github.com/killbil
                 properties=""/>
     </cache>
 
+    <cache name="overridden-plan"
+           maxElementsInMemory="1000"
+           maxElementsOnDisk="0"
+           overflowToDisk="false"
+           diskPersistent="false"
+           memoryStoreEvictionPolicy="LFU"
+           statistics="true"
+            >
+        <cacheEventListenerFactory
+                class="org.killbill.billing.util.cache.ExpirationListenerFactory"
+                properties=""/>
+    </cache>   
+
 ```
 
 ## [API Changes](https://github.com/killbill/killbill-api/compare/215dfdf7a7804600823231c3f51dad41156cff97...HEAD)
