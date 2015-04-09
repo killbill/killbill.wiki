@@ -1,5 +1,14 @@
 Kill Bill being at its core a platform to build billing and payment systems, it is built out of dozens of libraries. For maximum flexibility, all of these dependencies are independently versioned. Fortunately, as a Kill Bill user or plugin developer, you only need to worry about a small subset.
 
+## Versions
+
+| [killbill](https://github.com/killbill/killbill) | [killbill-platform](https://github.com/killbill/killbill-platform) | [killbill-api](https://github.com/killbill/killbill-api) | [killbill-plugin-api](https://github.com/killbill/killbill-plugin-api) | [killbill-plugin-framework-ruby](https://github.com/killbill/killbill-plugin-framework-ruby) | [killbill-client-java](https://github.com/killbill/killbill-client-java)
+| ------ | ----- | ------ | ----- | ------ | ----- | ------- |
+| 0.14.x | 0.2.x | 0.13.x | 0.8.x | v4.x.x | 0.3.x | v0.11.x |
+| 0.15.x | 0.3.x | 0.14.x | 0.9.x | v5.x.x | 0.4.x | v0.12.x |
+
+Note: `jruby.jar` follows the `killbill-platform` versioning.
+
 ## Kill Bill server
 
 The development team uses odd minor numbers for developing new features (0.9.x, 0.11.x, etc.). Use only even minor numbers (0.8.x, 0.10.x, etc.) in production.
