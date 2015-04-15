@@ -36,13 +36,16 @@ mvn clean install -Ptravis
 git log $(git describe --tags $(git rev-list --tags --max-count=1))..
   ```
 * Create a [release page](https://github.com/killbill/killbill/releases) using the [template](https://github.com/killbill/killbill/wiki/GitHub-release-notes-template). While the NEWS file is geared towards developers, the release notes are meant for users upgrading. Mention JAX-RS and DDL changes, new features, etc.
-* If needed, update the [migration](https://github.com/killbill/killbill/wiki/KIll-Bill-Version-Migration-Path) page for the next stable release. You can get all the SQL changes since the latest tag via:
+* Update `killbill-server-update-list.properties` in [killbill](https://github.com/killbill/killbill/blob/master/profiles/killbill/src/main/resources/update-checker/killbill-server-update-list.properties) and [killpay](https://github.com/killbill/killbill/blob/master/profiles/killpay/src/main/resources/update-checker/killbill-server-update-list.properties) with a link to these release notes
+* If needed, update the [migration](https://github.com/killbill/killbill/wiki/KIll-Bill-Version-Migration-
+Path) page for the next stable release. You can get all the SQL changes since the latest tag via:
 
   ```
 find . -type f -name *.sql | grep -v target | tr '\n' ' ' | xargs git log $(git describe --tags $(git rev-list --tags --max-count=1))..
   ```
 
 ## Release
+
   * To release, in each Java repo: `mvn release:clean ; mvn release:prepare ; mvn release:perform`
   * The order of release is:
     * killbill-oss-parent
@@ -55,7 +58,6 @@ find . -type f -name *.sql | grep -v target | tr '\n' ' ' | xargs git log $(git 
     * killbill-payment-test-plugin (with update killbill gem)
     * killbill-platform (updated with the latest plugins)
     * killbill
-  * When releasing killbill, update `src/main/resources/update-checker/killbill-server-update-list.properties` with the new release info in both killbill and killpay profiles
   * If JAX-RS was changed, regenerate the `killbill-client` gem and update Kaui.
   * Update killbill-docs:
     * On 'master', run `update_javadocs.sh`
@@ -69,100 +71,42 @@ find . -type f -name *.sql | grep -v target | tr '\n' ' ' | xargs git log $(git 
         ```
     * Update the docs as needed
 
-* Gotchas:
-    * If `release:perform` fails because of GitHub timeouts, run `mvn release:perform -DlocalCheckout=true`
-    * To re-run a perform of an arbitrary tag: `mvn -DconnectionUrl=scm:git:git@github.com:killbill/killbill.git -Dtag=your_tag release:perform`
-    * If `release:perform` fails because of Sonatype issues during the 'Closing staging repository...' stage, wait between 30 and 40 minutes - the operation should finish in the background. If it doesn't and/or the repository is dropped, try the following switches:
+## Gotchas
 
-      ```
-      mvn -DkeepStagingRepositoryOnFailure=true -DkeepStagingRepositoryOnCloseRuleFailure=true -DautoReleaseAfterClose=true -DstagingProgressTimeoutMinutes=20 -DconnectionUrl=scm:git:git@github.com:killbill/killbill.git -Dtag=your_tag release:perfom
-      ```
-    * If the timeout happens during the 'Remote staging repositories are being released...' stage, wait again between 30 and 40 minutes - the operation should finish in the background. If it doesn't, try going to the UI and close it. Note that the `cd target/checkout ; mvn nexus-staging:release -Psonatype-oss-release` step is not required anymore (should happen automatically).
-    * If the release fails with signature errors, e.g.:
+* To re-run a perform of an arbitrary tag:
 
-      ```
-      Waiting for operation to complete.......................................
-      
-      [ERROR]
-      [ERROR] Nexus Staging Rules Failure Report
-      [ERROR] ==================================
-      [ERROR]
-      [ERROR] Repository "comning-1234" failures
-      [ERROR]   Rule "signature-staging" failures
-      [ERROR]     * Invalid Signature: '/com/ning/billing/killbill-beatrix/0.3.6/killbill-beatrix-0.3.6-tests.jar.asc' is not a valid signature for 'killbill-beatrix-0.3.6-tests.jar'.
-      [ERROR]     * Invalid Signature: '/com/ning/billing/killbill-beatrix/0.3.6/killbill-beatrix-0.3.6-test-sources.jar.asc' is not a valid signature for 'killbill-beatrix-0.3.6-test-sources.jar'.
-      [ERROR]     * Invalid Signature: '/com/ning/billing/killbill-osgi-bundles-test-payment/0.3.6/killbill-osgi-bundles-test-payment-0.3.6-jar-with-dependencies.jar.asc' is not a valid signature for 'killbill-osgi-bundles-test-payment-0.3.6-jar-with-dependencies.jar'.
-      [ERROR]
-      [ERROR]
-      ```
-    keep re-trying to close (maybe try the **nexus-staging:release** goal manually). In my testing, you need **N** numbers of retries, where **N** is the original number of invalid signatures (after each run, you should have less and less errors). Alternatively, you can follow the steps [here](http://www.sonatype.com/books/nexus-book/reference/staging-sect-managing-staging.html). If you are having some issues and need to (re) upload the all the artifacts, you can do it manually: go in the checkout/target directory and run `jar -cvf bundle.jar project.pom project.pom.asc project.jar project.jar.asc ....` where project is the name of your repo and include as many artifact with their signature as you have. Then you need to go under 'Staging Upload' and select 'Upload Mode' = 'Artifact Bundle', and select the bundle you just created.
+  ```
+mvn -DconnectionUrl=scm:git:git@github.com:killbill/killbill.git -Dtag=your_tag release:perform
+  ```
+* If `release:perform` fails because of Sonatype issues during the 'Closing staging repository...' stage, wait between 30 and 40 minutes - the operation should finish in the background. If it doesn't and/or the repository is dropped, try the following switches:
+
+  ```
+mvn -DkeepStagingRepositoryOnFailure=true -DkeepStagingRepositoryOnCloseRuleFailure=true -DautoReleaseAfterClose=true -DstagingProgressTimeoutMinutes=20 -DconnectionUrl=scm:git:git@github.com:killbill/killbill.git -Dtag=your_tag release:perfom
+  ```
+* If the timeout happens during the 'Remote staging repositories are being released...' stage, wait again between 30 and 40 minutes - the operation should finish in the background. If it doesn't, try going to the UI and close it.
+* If the release fails with signature errors, e.g.:
+
+   ```
+Waiting for operation to complete.......................................
+
+[ERROR]
+[ERROR] Nexus Staging Rules Failure Report
+[ERROR] ==================================
+[ERROR]
+[ERROR] Repository "comning-1234" failures
+[ERROR]   Rule "signature-staging" failures
+[ERROR]     * Invalid Signature: '/com/ning/billing/killbill-beatrix/0.3.6/killbill-beatrix-0.3.6-tests.jar.asc' is not a valid signature for 'killbill-beatrix-0.3.6-tests.jar'.
+[ERROR]     * Invalid Signature: '/com/ning/billing/killbill-beatrix/0.3.6/killbill-beatrix-0.3.6-test-sources.jar.asc' is not a valid signature for 'killbill-beatrix-0.3.6-test-sources.jar'.
+[ERROR]     * Invalid Signature: '/com/ning/billing/killbill-osgi-bundles-test-payment/0.3.6/killbill-osgi-bundles-test-payment-0.3.6-jar-with-dependencies.jar.asc' is not a valid signature for 'killbill-osgi-bundles-test-payment-0.3.6-jar-with-dependencies.jar'.
+[ERROR]
+   ```
+    keep re-trying to close (maybe try the **nexus-staging:release** goal manually). In my testing, you need **N** numbers of retries, where **N** is the original number of invalid signatures (after each run, you should have less and less errors). Alternatively, you can follow the steps [here](http://www.sonatype.com/books/nexus-book/reference/staging-sect-managing-staging.html).
+* If you are having some issues and need to (re) upload the all the artifacts, you can do it manually:
+ * go in the checkout/target directory and run `jar -cvf bundle.jar project.pom project.pom.asc project.jar project.jar.asc ....` where project is the name of your repo and include as many artifact with their signature as you have
+ * then go under 'Staging Upload' and select 'Upload Mode' = 'Artifact Bundle', and select the bundle you just created
 
 An example of a script for the killbill-platform repo to generate the bundle.jar for each modules, which can then be updated later by hand:
 
-`for m in platform-api base lifecycle osgi-api osgi osgi-bundles platform-test server; do RES=""; cd $m/target; for i in `ls | grep asc`; do base=`echo $i | sed s/.asc//`; RES="$RES $base $base.asc"; done; rm -f bundle.jar; jar -cvf bundle.jar $RES;  cd ../..; done`
-
-
-# Pre-requisites
-
-[maven tips for github](http://www.sonatype.com/people/2009/09/maven-tips-and-tricks-using-github/)
-
-You need to setup the file `~/.m2/settings.xml` with the correct entries:
-
-* Under server section:
-`   <servers>
-
-        <server>
-            <id>sonatype-nexus-snapshots</id>
-            <username>your_username</username>
-            <password>****</password>
-        </server>
-        <server>
-            <id>sonatype-nexus-staging</id>
-            <username>your_username</username>
-            <password>*****</password>
-        </server>
-        <server>
-            <id>ossrh-releases</id>
-            <username>your_username</username>
-            <password>*******</password>
-        </server>
-    </servers>
-`
-
-* Under profile section:
-
-`       <profile>
-          <id>github</id>
-           <properties>
-             <github.global.userName>github_username</github.global.userName>
-             <github.global.password>********</github.global.password>
-           </properties>
-        </profile>
-        <profile>
-            <id>open-source</id>
-            <activation>
-                <activeByDefault>true</activeByDefault>
-            </activation>
-            <repositories>
-                <repository>
-                    <id>sonatype-nexus-release</id>
-                    <name>Sonatype Nexus Release</name>
-                    <url>
-                        https://oss.sonatype.org/content/groups/public/
-                    </url>
-                    <releases>
-                        <enabled>true</enabled>
-                    </releases>
-                    <snapshots>
-                        <enabled>true</enabled>
-                    </snapshots>
-                </repository>
-            </repositories>
-        </profile>
-`
-
-* Under activeProfiles:
-
-`   <activeProfiles>
-      <activeProfile>github</activeProfile>
-    </activeProfiles>`
+  ```
+for m in platform-api base lifecycle osgi-api osgi osgi-bundles platform-test server; do RES=""; cd $m/target; for i in `ls | grep asc`; do base=`echo $i | sed s/.asc//`; RES="$RES $base $base.asc"; done; rm -f bundle.jar; jar -cvf bundle.jar $RES;  cd ../..; done
+  ```
