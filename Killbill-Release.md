@@ -1,4 +1,17 @@
-Summary of the steps (and gotchas) to release Kill Bill
+Summary of the steps (and gotchas) to release Kill Bill.
+
+# Versioning
+
+A Kill Bill version has major, minor and patch numbers:
+* major is currently locked at 0
+* even minor numbers are reserved for stable releases (production ready)
+* odd minor numbers are reserved for development releases (APIs and Plugin APIs can change)
+
+Most Kill Bill dependencies ([killbill-oss-parent](https://github.com/killbill/killbill-oss-parent), [killbill-commons](https://github.com/killbill/killbill-commons), [killbill-platform](https://github.com/killbill/killbill-platform), etc.) have usually only a major and a minor. We reserve the right to use patch numbers for stable bug-fix and emergency releases.
+
+While plugins can use their own versioning scheme, official plugins have major, minor and patch numbers:
+* major tracks specific Kill Bill minor releases (e.g. 1.x.y for 0.14.z, 2.x.y for 0.15.z, 3.x.y for 0.16.z, etc.)
+* minor are used to track large changes in the plugin (e.g. gateway API version change)
 
 # Killbill Release
 
