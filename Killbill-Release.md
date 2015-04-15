@@ -13,25 +13,36 @@ While plugins can use their own versioning scheme, official plugins have major, 
 * major tracks specific Kill Bill minor releases (e.g. 1.x.y for 0.14.z, 2.x.y for 0.15.z, 3.x.y for 0.16.z, etc.)
 * minor are used to track large changes in the plugin (e.g. gateway API version change)
 
-# Killbill Release
+# Kill Bill Release
 
 Note: ideally we only release from 'master'.
 
-* Step 1:  Pre-requisites
-  * All code should be checked-in
-  * Take a look if the NEWS file is up-to-date in all repos. You can browse the commits since the latest tag via:
+## Pre-requisites
 
-     ```
-     git log $(git describe --tags $(git rev-list --tags --max-count=1))..
-     ```
-  * Update the [migration](https://github.com/killbill/killbill/wiki/KIll-Bill-Version-Migration-Path) page if needed. You can get all the SQL changes since the latest tag via:
+* All code should be checked-in
+* All tests should pass on both the MySQL and Travis profiles:
 
-     ```
-     find . -type f -name *.sql | grep -v target | tr '\n' ' ' | xargs git log $(git describe --tags $(git rev-list --tags --max-count=1))..
-     ```
-  * All tests, fast and slow, should pass: run `mvn clean install -Pmysql` in all repos
+  ```
+mvn clean install -Pmysql
+mvn clean install -Ptravis
+  ```
+* Take a look at Travis
 
-* Step 2: Release
+## Documentation updates
+
+* Update the NEWS file with GitHub issues closed for that release and summary of important changes or bug fixes. You can browse the commits since the latest tag via:
+
+  ```
+git log $(git describe --tags $(git rev-list --tags --max-count=1))..
+  ```
+* Create a [release page](https://github.com/killbill/killbill/releases) using the [template](https://github.com/killbill/killbill/wiki/GitHub-release-notes-template). While the NEWS file is geared towards developers, the release notes are meant for users upgrading. Mention JAX-RS and DDL changes, new features, etc.
+* If needed, update the [migration](https://github.com/killbill/killbill/wiki/KIll-Bill-Version-Migration-Path) page for the next stable release. You can get all the SQL changes since the latest tag via:
+
+  ```
+find . -type f -name *.sql | grep -v target | tr '\n' ' ' | xargs git log $(git describe --tags $(git rev-list --tags --max-count=1))..
+  ```
+
+## Release
   * To release, in each Java repo: `mvn release:clean ; mvn release:prepare ; mvn release:perform`
   * The order of release is:
     * killbill-oss-parent
