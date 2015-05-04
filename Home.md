@@ -46,6 +46,7 @@ For help, reach out to our [mailing-list](https://groups.google.com/forum/#!foru
 
 ## Development
 
+* [[Contribute]]
 * [[Getting started with Killbill and OSGI]]
 
 ## Tips & Tricks
