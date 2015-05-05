@@ -2,9 +2,9 @@
 
 ## Overview
 
-The notification across Kill Bill core services rely on a proprietary [bus event](http://killbill.io/blog/persistent-bus-in-kill-bill/). There are actually 2 buses, the **main** bus which is used by core services and a **external** bus which is used by plugins. The main reason for having 2 buses is that the main bus is critical for internal operations to work, and so we want to prevent plugin code that could interact with 3rd party system to block on long operations and impact the rest of the system.
+The notification across Kill Bill core services rely on a proprietary [bus event](http://killbill.io/blog/persistent-bus-in-kill-bill/). There are actually 2 buses, the **main** bus which is used by core services and an **external** bus which is used by plugins. The main reason for having 2 buses is that the main bus is critical for internal operations to work, and so we want to prevent plugin code that could interact with 3rd party system to block on long operations and impact the rest of the system.
 
-There 2 sets of two tables to manage those bus events:
+There are 2 sets of two tables to manage those bus events:
 * For the **main** bus, a `bus_events` and a `bus_events_history` table
 * For the **external** bus, a `bus_ext_events` and a `bus_ext_events_history` table
 
@@ -22,9 +22,9 @@ The bus event can be run in multiple modes (instanceName below is either main or
 In a cloud environment, where nodes are more prone to appear and disappear, the following choices are available:
 
 1. Use the **Polling mode**, that is, the default configuration (polling mode and non sticky)
-2. Use the sticky property, either by still relying on **Polling mode** or leveraging the **BlockingQueue mode**:
+2. Use the sticky property, either by still relying on **Polling mode** or leveraging the **BlockingQueue mode**. In that scenario, you need to be cautious of Kill Bill instances restarting on different a different node:
 
-* Each instance can be started with a specific system property `org.killbill.queue.creator.name=<MY_VIRTUAL_INSTANCE_NAME>`, which overrides the `creating_owner` value string associated with each entry which defaults to the hostname of the machine. When using that property, an instnace that restarts on a different node but with the same property the system will continue to work,
+* Each instance can be started with a specific system property `org.killbill.queue.creator.name=<MY_VIRTUAL_INSTANCE_NAME>`, which overrides the `creating_owner` value string associated with each entry which defaults to the hostname of the machine. When using that property, an instance that restarts on a different node but with the same property will continue processing the same entries.
 
 * Or, alternatively if failover don't occur too often, run a query to update rows associated with the instance that failed over so they get picked by an other node. Note that event are never lost because they are persistent, but in that case, they may linger until updated. The query to update the rows is the following (only showed for bus_events table, but similar query needs to happen for bus_events_history):
 
