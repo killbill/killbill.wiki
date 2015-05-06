@@ -14,7 +14,7 @@ For help, reach out to our [mailing-list](https://groups.google.com/forum/#!foru
 * [API reference](http://killbill.io/api)
 * [Downloads](http://killbill.io/downloads)
 
-## Deployment
+## Deployment And Configuration
 
 * [[How to package Kill Bill with plugins]]
 * [[Kill Bill version migration path]]
