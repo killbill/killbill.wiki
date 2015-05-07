@@ -1,4 +1,6 @@
-The main changes regard the tenants tables, to better support multi-tenant environments.
+# Summary
+
+TODO
 
 # Database Changes
 
