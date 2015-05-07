@@ -1,3 +1,4 @@
+[[ Home ]]
 ## Documentation
 
 * [Kill Bill Platform manual](http://killbill.io/userguide/platform-userguide/)
