@@ -1,8 +1,6 @@
-# Moving from 0.12.x -> 0.14.x
-
 The main changes regard the tenants tables, to better support multi-tenant environments.
 
-## Database Changes
+# Database Changes
 
 * Update Table tenant_kvs to update length of two fields -- see commits [76d1b72](https://github.com/killbill/killbill/commit/76d1b721793a031de7d32f77b18c2bfa8690c3b9) and [c0e86bd](https://github.com/killbill/killbill/commit/c0e86bda9abd4f2254943292e236d237e02ad020):
 
@@ -134,7 +132,7 @@ CREATE TABLE roles_permissions (
 ) /*! CHARACTER SET utf8 COLLATE utf8_bin */;
 CREATE INDEX roles_permissions_idx ON roles_permissions(role_name, permission);
 ```
-## EhCache Configuration Changes
+# EhCache Configuration Changes
 
 We need to add new entries in the  file [ehcache.xml](https://github.com/killbill/killbill/blob/master/util/src/main/resources/ehcache.xml):
 
@@ -193,18 +191,18 @@ We need to add new entries in the  file [ehcache.xml](https://github.com/killbil
 
 ```
 
-## [API Changes](https://github.com/killbill/killbill-api/compare/215dfdf7a7804600823231c3f51dad41156cff97...HEAD)
+# [API Changes](https://github.com/killbill/killbill-api/compare/215dfdf7a7804600823231c3f51dad41156cff97...HEAD)
 
 TODO: Materialize Summary
 
-## [Plugin API Changes](https://github.com/killbill/killbill-plugin-api/compare/246f1c9c08a91bfa1e1b6584e0a1e1fae0b5f4da...HEAD)
+# [Plugin API Changes](https://github.com/killbill/killbill-plugin-api/compare/246f1c9c08a91bfa1e1b6584e0a1e1fae0b5f4da...HEAD)
 
 TODO: Materialize Summary
 
-## Plugin config changes
+# Plugin config changes
 
 No need to specify a `:database` section in plugin yaml configuration files, sane defaults will be set. Make sure to delete your current configuration to leverage performance tweaks.
 
-## JAX-RS API changes
+# JAX-RS API changes
 
 * `OverdueStateJson#daysBetweenPaymentRetries` is now an array instead of String
