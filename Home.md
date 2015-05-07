@@ -17,7 +17,7 @@ For help, reach out to our [mailing-list](https://groups.google.com/forum/#!foru
 ## Deployment And Configuration
 
 * [[How to package Kill Bill with plugins]]
-* [[Kill Bill version migration path]]
+* [[Kill-Bill-Migration-0.12.x-to-0.14.x]]
 * [[Logback recipes]]
 * [[Nagios monitoring]]
 * [[Useful queries]]
