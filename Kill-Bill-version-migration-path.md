@@ -1,4 +1,4 @@
-# Moving from 0.12.x -> 0.13.x
+# Moving from 0.12.x -> 0.14.x
 
 The main changes regard the tenants tables, to better support multi-tenant environments.
 
@@ -82,6 +82,57 @@ CREATE TABLE catalog_override_plan_phase (
     PRIMARY KEY(record_id)
 ) /*! CHARACTER SET utf8 COLLATE utf8_bin */;
 CREATE INDEX catalog_override_plan_phase_idx ON catalog_override_plan_phase(tenant_record_id, phase_number, phase_def_record_id);
+```
+
+* Ability to add user, roles, permissions through API (Shiro JDBC)
+(see commit https://github.com/killbill/killbill/commit/daf83d023d7af00ef9d239555e08a74181f3a77f)
+
+
+```
+DROP TABLE IF EXISTS users;
+CREATE TABLE users (
+    record_id int(11) unsigned NOT NULL AUTO_INCREMENT,
+    username varchar(128) NULL,
+    password varchar(128) NULL,
+    password_salt varchar(128) NULL,
+    is_active bool DEFAULT 1,
+    created_date datetime NOT NULL,
+    created_by varchar(50) NOT NULL,
+    updated_date datetime DEFAULT NULL,
+    updated_by varchar(50) DEFAULT NULL,
+    PRIMARY KEY(record_id)
+) /*! CHARACTER SET utf8 COLLATE utf8_bin */;
+CREATE INDEX users_username ON users(username);
+
+
+DROP TABLE IF EXISTS user_roles;
+CREATE TABLE user_roles (
+    record_id int(11) unsigned NOT NULL AUTO_INCREMENT,
+    username varchar(128) NULL,
+    role_name varchar(128) NULL,
+    is_active bool DEFAULT 1,
+    created_date datetime NOT NULL,
+    created_by varchar(50) NOT NULL,
+    updated_date datetime DEFAULT NULL,
+    updated_by varchar(50) DEFAULT NULL,
+    PRIMARY KEY(record_id)
+) /*! CHARACTER SET utf8 COLLATE utf8_bin */;
+CREATE INDEX user_roles_idx ON user_roles(username, role_name);
+
+
+DROP TABLE IF EXISTS roles_permissions;
+CREATE TABLE roles_permissions (
+    record_id int(11) unsigned NOT NULL AUTO_INCREMENT,
+    role_name varchar(128) NULL,
+    permission varchar(128) NULL,
+    is_active bool DEFAULT 1,
+    created_date datetime NOT NULL,
+    created_by varchar(50) NOT NULL,
+    updated_date datetime DEFAULT NULL,
+    updated_by varchar(50) DEFAULT NULL,
+    PRIMARY KEY(record_id)
+) /*! CHARACTER SET utf8 COLLATE utf8_bin */;
+CREATE INDEX roles_permissions_idx ON roles_permissions(role_name, permission);
 ```
 ## EhCache Configuration Changes
 
