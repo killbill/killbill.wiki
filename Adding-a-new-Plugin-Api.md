@@ -63,6 +63,13 @@ This section is a bit harder to describe as it depends on the plugin type, and w
 5. Define the mechanism to decide what happens when there are multiple plugins registered for that api. The code could walk through all plugins (ordering, aggregation or stop at first one that replies, ...), use some property or other mechanism to pick a specific plugin. For instance:
   * PaymentPluginApi : The Payment code will use the PaymentMethod associated the payment call to decide how to route to the correct plugin
   * InvoicePluginApi : The Invoice code will loop through all plugins and aggregate the results
+6. Potentially add some `NoOpFooProviderPluginProvider` and `NoOpFooPluginApi` if Kill Bill needs to ship with an embedded default plugin by default, or if those are needed for tests
 
+## Beatrix Tests
 
+Take a look at [TestWithTaxItems](https://github.com/killbill/killbill/blob/master/beatrix/src/test/java/org/killbill/billing/beatrix/integration/TestWithTaxItems.java) which tests the `InvoicePluginApi`
 
+## Ruby Framework
+
+1. A new class `foo.rb` must be defined similar to [`invoice.rb`](https://github.com/killbill/killbill-plugin-framework-ruby/blob/master/lib/killbill/invoice.rb) for the `InvoicePluginApi` and add 'require' in `killbill.rb`
+2. Regenerate the auto-generated plugin classes using the [generator](https://github.com/killbill/killbill-java-parser) 
