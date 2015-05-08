@@ -50,3 +50,19 @@ Also in addition to that there is java platform piece of code that needs to be w
 1. In [`JRubyActivator`](https://github.com/killbill/killbill-platform/blob/master/osgi-bundles/bundles/jruby/src/main/java/org/killbill/billing/osgi/bundles/jruby/JRubyActivator.java), define new `KILLBILL_PLUGIN_JFOO = "Killbill::Plugin::Api::FooPluginApi"`, and modify `startWithContextClassLoader` to add support for `Foo`
 2. Create new class `JRubyFooPlugin`
 3. Add Guice binding where necessary
+
+
+## Kill Bill Core Changes
+
+This section is a bit harder to describe as it depends on the plugin type, and what the code expects to do with that plugin API. But the main pieces are:
+
+1. Create a new `DefaultFooProviderPluginRegistryProvider implements Provider<OSGIServiceRegistration<FooPluginApi>>`
+2. Create new `DefaultFooProviderPluginRegistry implements OSGIServiceRegistration<FooPluginApi>`
+3. Add Guice bindings in the module for `DefaultBarModule`
+4. Inject the new registry `OSGIServiceRegistration<FooPluginApi>` where it is needed, that is at the place where the current code will need to interact with that new `FooPluginApi` (See example in `InvoicePluginDispatcher` for `InvoicePluginApi`)
+5. Define the mechanism to decide what happens when there are multiple plugins registered for that api. The code could walk through all plugins (ordering, aggregation or stop at first one that replies, ...), use some property or other mechanism to pick a specific plugin. For instance:
+  * PaymentPluginApi : The Payment code will use the PaymentMethod associated the payment call to decide how to route to the correct plugin
+  * InvoicePluginApi : The Invoice code will loop through all plugins and aggregate the results
+
+
+
