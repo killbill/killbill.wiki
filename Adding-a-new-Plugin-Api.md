@@ -28,6 +28,25 @@ The following areas have to be considered when adding a new plugin api:
   * Write an [integration test](https://github.com/killbill/killbill-integration-tests) that will use the ruby test plugin
 
 
+# Gory Details
 
+Let's assume we are trying to add new plugin api called `Foo`, in a Kill Bill module called `Bar`. 
+In the Case of the `PaymentPluginApi`, `Foo` = `Payment`, and the module `Bar` = [`payment`](https://github.com/killbill/killbill/tree/master/payment)
 
+## Platform Changes
+
+The OSGI magic to register new plugins of a given type occurs in [`KillbillActivator`](https://github.com/killbill/killbill-platform/blob/master/osgi/src/main/java/org/killbill/billing/osgi/KillbillActivator.java):
+
+The following would need to be added in the `KillbillActivator`
+```
+ @Inject(optional = true)
+    public void addFooPluginApiOSGIServiceRegistration(final OSGIServiceRegistration<FooPluginApi> fooProviderPluginRegistry) {
+        allRegistrationHandlers.add(fooProviderPluginRegistry);
+    }
+```
  
+Also in addition to that there is java platform piece of code that needs to be written to support ruby plugins:
+
+1. In [`JRubyActivator`](https://github.com/killbill/killbill-platform/blob/master/osgi-bundles/bundles/jruby/src/main/java/org/killbill/billing/osgi/bundles/jruby/JRubyActivator.java), define new `KILLBILL_PLUGIN_JFOO = "Killbill::Plugin::Api::FooPluginApi"`, and modify `startWithContextClassLoader` to add support for `Foo`
+2. Create new class `JRubyFooPlugin`
+3. Add Guice binding where necessary
