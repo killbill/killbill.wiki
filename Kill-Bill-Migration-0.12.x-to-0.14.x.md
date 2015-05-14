@@ -1,6 +1,6 @@
 # Summary
 
-We gave some summary details of the changes in the [blog post](http://killbill.io/blog/kill-bill-0-14-0-released/).
+We provided some summary details of the changes in that [blog post](http://killbill.io/blog/kill-bill-0-14-0-released/).
 
 # Database Changes
 
