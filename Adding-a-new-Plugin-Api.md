@@ -18,7 +18,7 @@ The following areas have to be considered when adding a new plugin api:
   * New Plugin API Wiring
     * Add the Guice binding in the component module
     * Make sure it is injected at the right place (where it needs to be used)
-  * Plug the new plugin API into the catalog code (Modify the code to now call that API where it makes sense)
+  * Plug the new plugin API into the code (Modify the code to now call that API where it makes sense)
   * Decide/Implement mechanism to use if there are multiple plugins of that type registered
 * **Ruby Side**:
   * Enhance the [ruby framework](https://github.com/killbill/killbill-plugin-framework-ruby)
