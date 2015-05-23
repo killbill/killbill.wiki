@@ -53,7 +53,7 @@ finance = payment:refund, invoice:credit, invoice:item_adjustment
 
 For more advanced integrations, you can configure Shiro to get users, roles and permissions from an LDAP or ActiveDirectory instance.
 
-Kill Bill has no knowledge of users and roles. Permissions however are defined in the https://github.com/killbill/killbill-api/blob/rbac/src/main/java/com/ning/billing/security/Permission.java[API].
+Kill Bill has no knowledge of users and roles. Permissions however are defined in the https://github.com/killbill/killbill-api/blob/master/src/main/java/org/killbill/billing/security/Permission.java[API].
 
 == Checking permissions
 
