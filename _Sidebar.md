@@ -35,6 +35,6 @@
   * [Getting Started With OSGI](https://github.com/killbill/killbill/wiki/Getting-started-with-Killbill-and-OSGI)
 * Dev Notes
   * [JMeter Setup](https://github.com/killbill/killbill/wiki/JMeter-setup)
-  * [Mysql Tips](https://github.com/killbill/killbill/wiki/MySQL-tips)
+  * [MySQL Tips](https://github.com/killbill/killbill/wiki/MySQL-tips)
   * [Kill Bill Packaging](https://github.com/killbill/killbill/wiki/How-to-package-Kill-Bill-with-plugins)
   * [Useful SQL Queries](https://github.com/killbill/killbill/wiki/Useful-SQL-queries)
