@@ -13,7 +13,7 @@ Events are moved from the bus_events to the bus_events_history as they are proce
 
 ## Bus Event Modes
 
-The bus event can be run in multiple modes (instanceName below is either main or external):
+The bus event can be run in multiple modes (`instanceName` below is either `main` or `external`):
 * **Polling mode** is the default; The bus will poll the database for new available entries and dispatch them to one of the node. In addition, if the `org.killbill.persistent.bus.instanceName.sticky` property is specified, the dispatching occurs on the same node where the entry was posted.
 * **BlockingQueue mode** can be turned on by setting the property `org.killbill.persistent.bus.instanceName.useInflightQ` to true. In that mode the property `org.killbill.persistent.bus.instanceName.sticky` must be set to true. The bus now behaves as a blocking queue where entries are dispatched as soon as they have been committed to disk. This is a much more efficient mechanism both in terms of latency (because entries are picked right away) and throughput (because there is no time for entries to accumulate).
 
