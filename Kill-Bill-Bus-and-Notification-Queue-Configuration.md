@@ -40,9 +40,9 @@ The [properties](https://github.com/killbill/killbill-commons/blob/master/queue/
 
 ## Overview
 
-In addition to the bus events, which are dispatched immediately, Kill Bill also manages future notifications. The mechanism is very similar to the **Polling mode**, but the main difference is that those notifications are dispatched when the `effective_date` of the notification has been reached.
+In addition to the bus events, which are dispatched immediately, Kill Bill also manages future notifications. The mechanism is very similar to the **Polling mode** we described earlier, but the main difference is that those notifications are dispatched when the `effective_date` of the notification has been reached. There is no **BlockingQueue mode** for the future notifications.
 
-There future notifications also rely on two tables: The `notifications` and `notifications_history`, and the mechanism to move processed entries is similar to what we described for the bus event.
+The future notifications also rely on two tables: The `notifications` and `notifications_history`, and the mechanism to move processed entries is similar to what we described for the bus event.
 
 ## Configuration
 
