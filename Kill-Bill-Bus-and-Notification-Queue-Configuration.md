@@ -34,21 +34,7 @@ update bus_events set creating_owner='MY_NEW_NODE_HOSTNAME', processing_availabl
 
 ## Configuration
 
-The following [properties](https://github.com/killbill/killbill-commons/blob/master/queue/src/main/java/org/killbill/bus/api/PersistentBusConfig.java) can be used to modify the behavior of the bus_event:
-
-* Property 'org.killbill.persistent.bus.${instanceName}.sticky': Whether a node should only pick entries it inserted (Default: false)
-* Property 'org.killbill.persistent.bus.${instanceName}.max.failure.retry': Number of retries for a given event when an exception occurs (Default: 3)
-* Property 'org.killbill.persistent.bus.${instanceName}.claimed': Number of bus events to fetch from the database at once (Default: 5)
-* Property 'org.killbill.persistent.bus.${instanceName}.claim.time': Time after which the event may be picked again if the dispatch did not complete (Default: 5m)
-* Property 'org.killbill.persistent.bus.${instanceName}.nbThreads': Number of threads to use (Default: 3)
-* Property 'org.killbill.persistent.bus.${instanceName}.useInflightQ': Whether to use the inflight queue, that is the BlockingQueue mode (Default: false)
-
-Only Valid in Polling mode:
-* Property 'org.killbill.persistent.bus.${instanceName}.sleep': Time in milliseconds to sleep between runs  (Default: 3000)
-
-Only Valid in BlockingQueue mode:
-* Property 'org.killbill.persistent.bus.${instanceName}.queue.capacity': Description: Size of the inflight queue (Default: 3000)
-* Property 'org.killbill.persistent.bus.${instanceName}.inflight.claimed': Number of bus events to dispatch from the inflightQ at once (Default: 5)
+The [properties](https://github.com/killbill/killbill-commons/blob/master/queue/src/main/java/org/killbill/bus/api/PersistentBusConfig.java) can be used to modify the behavior of the bus_event.
 
 # Future Notifications
 
