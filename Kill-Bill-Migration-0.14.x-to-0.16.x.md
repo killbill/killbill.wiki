@@ -345,7 +345,9 @@ alter table tenant_broadcasts modify tenant_record_id bigint unsigned not null d
 alter table tenant_broadcasts modify user_token varchar(36);
 ```
 
-# EhCache Configuration Changes
+# Configuration Changes
+
+Default values for notification and bus events [have changed](https://github.com/killbill/killbill-commons/commit/e0ec0ca2c301bb3ea917e8f0328164c1b8f2a27e).
 
 # Data Format
 
