@@ -363,4 +363,6 @@ The JSON for all the payment bus events [has changed](https://github.com/killbil
 
 ## Plugin API Changes
 
+Renaming of the `routing` plugin api to `control` plugin apis.
+
 ## JAXRS Changes
