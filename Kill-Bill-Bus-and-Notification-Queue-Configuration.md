@@ -14,16 +14,16 @@ Events are moved from the bus_events to the bus_events_history as they are proce
 ## Bus Event Modes
 
 The bus event can be run in multiple modes (`instanceName` below is either `main` or `external`):
-* **POLLING** is the default. The bus will poll the database for new available entries and dispatch them across the nodes.
-* **STICKY_POLLING** is the default. The bus will poll the database for new available entries and dispatch them to the same node that created the entry.
-* **SITCKY_EVENTS**. In that mode, the bus now behaves as a blocking queue where entries are dispatched as soon as they have been committed to disk. This is a much more efficient mechanism both in terms of latency (because entries are picked right away) and throughput (because there is no time for entries to accumulate). 
+* **POLLING**. The bus will poll the database for new available entries and dispatch them across the nodes.
+* **STICKY_POLLING**. The bus will poll the database for new available entries and dispatch them to the same node that created the entry.
+* **STICKY_EVENTS** (Default mode). In that mode, the bus now behaves as a blocking queue where entries are dispatched as soon as they have been committed to disk. This is a much more efficient mechanism both in terms of latency (because entries are picked right away) and throughput (because there is no time for entries to accumulate). 
 
 ## Deployment
 
 In a cloud environment, where nodes are more prone to appear and disappear, the following choices are available:
 
 1. Use the **POLLING mode**,
-2. Use the **SITCKY_EVENTS** (or **STICKY_POLLING**) mode. In that scenario, you need to be cautious of Kill Bill instances restarting on a different node:
+2. Use the **STICKY_EVENTS** (or **STICKY_POLLING**) mode. In that scenario, you need to be cautious of Kill Bill instances restarting on a different node:
 
 * Each instance can be started with a specific system property `org.killbill.queue.creator.name=<MY_VIRTUAL_INSTANCE_NAME>`, which overrides the `creating_owner` value string associated with each entry which defaults to the hostname of the machine. When using that property, an instance that restarts on a different node but with the same property will continue processing the same entries.
 
@@ -41,7 +41,7 @@ The [properties](https://github.com/killbill/killbill-commons/blob/master/queue/
 
 ## Overview
 
-In addition to the bus events, which are dispatched immediately, Kill Bill also manages future notifications. The mechanism is very similar to the **POLLING** we described earlier, but the main difference is that those notifications are dispatched when the `effective_date` of the notification has been reached. There is no **SITCKY_EVENTS** mode for the future notifications.
+In addition to the bus events, which are dispatched immediately, Kill Bill also manages future notifications. The mechanism is very similar to the **POLLING** we described earlier, but the main difference is that those notifications are dispatched when the `effective_date` of the notification has been reached. There is no **STICKY_EVENTS** mode for the future notifications.
 
 The future notifications also rely on two tables: The `notifications` and `notifications_history`, and the mechanism to move processed entries is similar to what we described for the bus event.
 
