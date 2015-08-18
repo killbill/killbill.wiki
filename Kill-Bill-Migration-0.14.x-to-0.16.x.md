@@ -347,7 +347,11 @@ alter table tenant_broadcasts modify user_token varchar(36);
 
 # Configuration Changes
 
-Default values for notification and bus events [have changed](https://github.com/killbill/killbill-commons/commit/e0ec0ca2c301bb3ea917e8f0328164c1b8f2a27e).
+## Configuration for Bus and NotificationQ 
+
+The code for the bus and notificationQ have changed and we now export 3 modes (STICKY_POLLING, SITCKY_EVENTS, POLLING). In addition there is now one thread retrieving the 'ready entries' and a pool of thread that is used to dispatch the events across the handlers. As a result the configuration for the bus has changed:
+* Default values for notification and bus events [have changed](https://github.com/killbill/killbill-commons/commit/e0ec0ca2c301bb3ea917e8f0328164c1b8f2a27e).
+* [Simplification for the configuration](https://github.com/killbill/killbill-commons/commit/0cb7b0e6ca84a5f9c1f11f6a8f58c76cacc8d916)   
 
 # Data Format
 
