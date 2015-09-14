@@ -345,6 +345,12 @@ alter table tenant_broadcasts modify tenant_record_id bigint unsigned not null d
 alter table tenant_broadcasts modify user_token varchar(36);
 ```
 
+The invoice_payment table has a new column `success`:
+
+```
+alter table invoice_payments add column success tinyint(1) after linked_invoice_payment_id;
+```
+
 # Configuration Changes
 
 ## Configuration for Bus and NotificationQ 
