@@ -1,7 +1,7 @@
 ## Equinox console setup
 
 1. Download [Equinox](http://www.eclipse.org/downloads/download.php?file=/equinox/drops/R-3.8.1-201209141800/equinox-SDK-3.8.1.zip) and unzip it
-2. To boostrap the console with the minimal set of bundles, create a _config.ini_ file in the **plugins** directory with the following content: `osgi.bundles=file\:org.eclipse.equinox.console_1.0.0.v20120522-1841.jar@start,file:\org.apache.felix.gogo.runtime_0.8.0.v201108120515.jar@start,file:\org.apache.felix.gogo.shell_0.8.0.v201110170705.jar@start`
+2. To boostrap the console with the minimal set of bundles, create a _config.ini_ file in the **plugins/configuration/** directory with the following content: `osgi.bundles=file\:org.eclipse.equinox.console_1.0.0.v20120522-1841.jar@start,file:\org.apache.felix.gogo.runtime_0.8.0.v201108120515.jar@start,file:\org.apache.felix.gogo.shell_0.8.0.v201110170705.jar@start`
 3. Go to the **plugins** directory and start the console: `java -Xmx2G -XX:MaxPermSize=128m -jar org.eclipse.osgi_3.8.1.v20120830-144521.jar -console`
 4. In the console, type `ss` and verify it indicates "Framework is launched." with four bundles active
 
