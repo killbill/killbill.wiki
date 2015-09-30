@@ -62,3 +62,23 @@ If you are passing PANs via plugin properties, make sure to disable query parame
     </root>
 </configuration>
 ```
+
+## Handling plugin logs
+
+In order for plugin logs to be handled by the main logger, make sure to:
+
+* Install [Apache Felix Log](http://felix.apache.org/documentation/subprojects/apache-felix-log.html) under /var/tmp/bundles/platform (provided in the [default plugins package](http://killbill.io/downloads/))
+* Install killbill-platform-osgi-bundles-logger under /var/tmp/bundles/platform (provided in the [default plugins package](http://killbill.io/downloads/))
+* Add `org.osgi.service.log` to `Import-Package` in your MANIFEST.MF
+* Add the following dependencies in compile scope in your plugin:
+```
+<dependency>
+    <groupId>org.kill-bill.billing</groupId>
+    <artifactId>killbill-platform-osgi-bundles-lib-killbill</artifactId>
+</dependency>
+<dependency>
+    <groupId>org.kill-bill.billing</groupId>
+    <artifactId>killbill-platform-osgi-bundles-lib-slf4j-osgi</artifactId>
+</dependency>
+```
+
