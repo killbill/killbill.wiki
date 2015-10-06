@@ -9,6 +9,7 @@
   * [API reference](http://killbill.io/api)
   * [Downloads](http://killbill.io/downloads)
 * Deployment
+  * [Installation](https://github.com/killbill/killbill/wiki/Installation)
   * [Logback Recipes](https://github.com/killbill/killbill/wiki/Logback-recipes)
   * [Nagios Monitoring](https://github.com/killbill/killbill/wiki/Nagios-monitoring)
   * [Bus And Notification Queue Configuration](https://github.com/killbill/killbill/wiki/Kill-Bill-Bus-and-Notification-Queue-Configuration)
