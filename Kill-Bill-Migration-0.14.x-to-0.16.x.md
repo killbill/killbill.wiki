@@ -14,6 +14,13 @@ alter table account_history modify column name varchar(100) default null;
 alter table account_history modify column first_name_length int default null;
 ```
 
+Account timezone cannot be null anymore (https://github.com/killbill/killbill/pull/402):
+
+```
+alter table accounts modify column time_zone varchar(50) not null;
+alter table account_history modify column time_zone varchar(50) not null;
+```
+
 The DDL has been updated to be compatible with PostgreSQL. While the queries and code are backward compatible, here are the changes:
 
 ```
@@ -373,6 +380,7 @@ The JSON for all the payment bus events [has changed](https://github.com/killbil
 
 ## Plugin API Changes
 
-Renaming of the `routing` plugin api to `control` plugin apis.
+* Renaming of the `routing` plugin api to `control` plugin apis
+* `InvoicePluginApi#getAdditionalInvoiceItems` now has `boolean dryRun` as a second parameter
 
 ## JAXRS Changes
