@@ -360,6 +360,8 @@ alter table invoice_payments add column success tinyint(1) after linked_invoice_
 
 # Configuration Changes
 
+* `org.killbill.server.multitenant.hash_iterations` has been renamed to `org.killbill.security.shiroNbHashIterations`
+
 ## Configuration for Bus and NotificationQ 
 
 The code for the bus and notificationQ have changed and we now export 3 modes (STICKY_POLLING, SITCKY_EVENTS, POLLING). In addition there is now one thread retrieving the 'ready entries' and a pool of thread that is used to dispatch the events across the handlers. As a result the configuration for the bus has changed:
