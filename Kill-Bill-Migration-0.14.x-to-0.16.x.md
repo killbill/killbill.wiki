@@ -386,3 +386,10 @@ The JSON for all the payment bus events [has changed](https://github.com/killbil
 * `InvoicePluginApi#getAdditionalInvoiceItems` now has `boolean dryRun` as a second parameter
 
 ## JAXRS Changes
+
+* Added ability to return gzip responses when passing the `Accept-Encoding: gzip` header
+* Changed the invoiceDryRun endpoint
+
+## EhCache
+
+* Added new ehcache entries `account-immutable` and `account-bcd`
