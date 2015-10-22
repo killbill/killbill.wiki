@@ -41,3 +41,21 @@ Finally, in order to keep things simple, we are only billing based on unit `cpu-
 
 The catalog is available across 5 different currencies (USD, GBP, EUR, JPY, BTC (considered a currency)).
 
+# What To Look For?
+
+## Features
+
+Each of the few accounts (along with some subscriptions, usage, invoices, payments) described below was created to showcase some specific features:
+
+### Timezones
+
+The first thing to mention is that each `Account` in the system is created with a specific timezone that will drive all conversions from a well defined point of time to a local date (with no time). For more details around date and time in Kill Bill please refer to this [blog](https://killbill.io/blog/lets-talk-about-date-and-time/). KAUI will display for each account the dates (with no time) in the **account timezone**.
+
+
+The following accounts were created in different parts of the world to show the effect of the timezone. Their subscriptions was all created at approximately the same time (point of time, independent of timezone), and yet because they are in different parts of the world, the local dates and date at which they get billed will end up being different:
+* `Brian King` lives in London and has a timezone of `Europe/London` (UTC)
+* `John Silver` lives in Pago Pago and has a timezone of `Pacific/Samoa` (UTC-11)
+* `Yokuri Matsumoto` lives in Tokyo and has a timezone of `Asia/Tokyo` (UTC+9)
+
+The subscriptions for all 3 accounts were created on `2015-08-01T01:00:00.000Z`. The accounts were created without specifying the BCD (BillCycleDay, or date at which the account would get billed in the month. 
+and so the system computed the BCD based on the when the first subscription was created, which is `2015-08-01T01:00:00.000Z`. Therefore both `Brian King` and `Yokuri Matsumoto`  will end up with a BCD of `1` and `John Silver` will end up with a BCD of `31`. (date in the month in his timezone where that first subscription was created. He will then be billed at the end of each month.
