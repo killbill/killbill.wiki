@@ -37,3 +37,7 @@ The users have the choices to either be billed purely based on their usage, or t
 
 In addition the catalog also adds an ADD_ON product that is included by default with all the '*-metal-*' plans and can be purchase in addition for the '*-vm-*' plans.
 
+Finally, in order to keep things simple, we are only billing based on unit `cpu-hour`.
+
+The catalog is available across 5 different currencies (USD, GBP, EUR, JPY, BTC (considered a currency)).
+
