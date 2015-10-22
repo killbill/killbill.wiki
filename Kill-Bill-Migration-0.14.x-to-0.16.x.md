@@ -358,6 +358,12 @@ The invoice_payment table has a new column `success`:
 alter table invoice_payments add column success tinyint(1) after linked_invoice_payment_id;
 ```
 
+The invoice_items table has a new index:
+
+```
+create index invoice_items_linked_item_id on invoice_items(linked_item_id asc);
+```
+
 # Configuration Changes
 
 * `org.killbill.server.multitenant.hash_iterations` has been renamed to `org.killbill.security.shiroNbHashIterations`
