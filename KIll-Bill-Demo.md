@@ -57,5 +57,6 @@ The following accounts were created in different parts of the world to show the 
 * `John Silver` lives in Pago Pago and has a timezone of `Pacific/Samoa` (UTC-11)
 * `Yokuri Matsumoto` lives in Tokyo and has a timezone of `Asia/Tokyo` (UTC+9)
 
-The subscriptions for all 3 accounts were created on `2015-08-01T01:00:00.000Z`. The accounts were created without specifying the BCD (BillCycleDay, or date at which the account would get billed in the month. 
-and so the system computed the BCD based on the when the first subscription was created, which is `2015-08-01T01:00:00.000Z`. Therefore both `Brian King` and `Yokuri Matsumoto`  will end up with a BCD of `1` and `John Silver` will end up with a BCD of `31`. (date in the month in his timezone where that first subscription was created. He will then be billed at the end of each month.
+The subscriptions for all 3 accounts were created on `2015-08-01T01:00:00.000Z`. The accounts were created without specifying the BCD (BillCycleDay, or date at which the account would get billed in the month)
+and so the system computed the BCD based on when the first subscription was created, which is `2015-08-01T01:00:00.000Z`. Therefore both `Brian King` and `Yokuri Matsumoto` will end up with a BCD of `1` and `John Silver` will end up with a BCD of `31` (the date in the month in his timezone where that first subscription was created). Both Brian and Yokuri will be billed on the first of the month, and John will be billed at the end of each month.
+
