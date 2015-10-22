@@ -36,7 +36,7 @@
   * [Contributing](https://github.com/killbill/killbill/wiki/Contribute)
   * [Getting Started With OSGI](https://github.com/killbill/killbill/wiki/Getting-started-with-Killbill-and-OSGI)
 * Demos
-  * FOO
+  * [Kill Bill SAAS Demo](https://github.com/killbill/killbill/wiki/KIll-Bill-Demo)
 * Dev Notes
   * [JMeter Setup](https://github.com/killbill/killbill/wiki/JMeter-setup)
   * [MySQL Tips](https://github.com/killbill/killbill/wiki/MySQL-tips)
