@@ -60,3 +60,8 @@ The following accounts were created in different parts of the world to show the 
 The subscriptions for all 3 accounts were created on `2015-08-01T01:00:00.000Z`. The accounts were created without specifying the BCD (BillCycleDay, or date at which the account would get billed in the month)
 and so the system computed the BCD based on when the first subscription was created, which is `2015-08-01T01:00:00.000Z`. Therefore both `Brian King` and `Yokuri Matsumoto` will end up with a BCD of `1` and `John Silver` will end up with a BCD of `31` (the date in the month in his timezone where that first subscription was created). Both Brian and Yokuri will be billed on the first of the month, and John will be billed at the end of each month.
 
+### Billing Alignment
+
+Each product in the catalog can be defined with a specific [Billing Alignment](https://github.com/killbill/killbill-api/blob/master/src/main/java/org/killbill/billing/catalog/api/BillingAlignment.java) to control which subscriptions should be invoiced together. We created an account `Pierre Quiroule` where we created 2 subscriptions, one monthly and one annual:
+* On `2015-08-01` a subscription for the plan `reserved-metal-monthly-bp` was created and the system invoiced for the period `2015-08-01` -> `2015-09-01`
+* 5 days later, on `2015-08-06`, a new subscription for the plan `reserved-metal-annual-bp` is created. 
