@@ -91,3 +91,11 @@ In this example we will only focus on the effect of the billing policies:
 * `Christian Lolipop` does the exact same thing, but instead of canceling through the merchant UI (with the default `END_OF_TERM`  policy), he calls the customer support and complains loud enough to make the rep perform an `IMMEDIATE` cancelation (rep can override the policy from  KAUI).
 
 **Exercise for the reader:** Check out the subscriptions and invoices for both `Allison Greenwich` and `Christian Lolipop` and see the effect of the cancelation policy.
+
+### Usage Billing
+
+`Sean Connery` decides to subscribe to the cloud service, and because he knows he is a heavy user, he decides to purchase the reserved instances, where one gets billed on a recurring basis (whether servers get used or not), and then gets billed for usage at a lower rate. 
+
+`James Bond` on the other hand, is not sure about that cloud service provider, and decides to go for a pure usage model by purchasing the `on-demand-metal` product.
+
+**Exercise for the reader:**  Check that `James Bond` invoices and verify he only gets billed for the usage and check `Sean Connery` 's invoices and verify he is invoiced in-advance for the recurring subscription part and in-arrear of the usage piece.
