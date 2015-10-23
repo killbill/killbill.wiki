@@ -92,6 +92,16 @@ In this example we will only focus on the effect of the billing policies:
 
 **Exercise for the reader:** Check out the subscriptions and invoices for both `Allison Greenwich` and `Christian Lolipop` and see the effect of the cancelation policy.
 
+### Refund Scenarios
+
+Refund operations are tied to previous purchase operations (auth + capture) and are therefore solely related to payments (and not invoices). However, each invoice has a balance which is computed by summing all the invoice item amounts (positive for when they are to be paid and negative for credits) and for which payment amounts are subtracted; a payment amount is itself defined as the sum of the purchase amounts minus the refund amounts. So, a refund operation will not change the invoice itself but it will affect the balance of that invoice.
+
+`Jean-Baptiste Poquelin` and `Agostino Giordano` will both create a subscription, get invoiced, pay their invoice and later call customer service to get a refund:
+* In the case of `Jean-Baptiste Poquelin`, the rep will do a pure refund operation, giving him his money back, but keeping his invoice unpaid (and potentially he might lose his service by becoming overdue); this could be useful if the customer decides to pay with a different payment instrument for instance.
+* In the case of `Agostino Giordano`, the rep will do a refund operation with item adjustment to make sure the invoice does not show any balance. As a result `Agostino Giordano`not only get his money back, but he still has has a 0 balance.
+
+**Exercise for the reader:** Check invoices and account balance for `Jean-Baptiste Poquelin` and `Agostino Giordano` to verify the behavior.
+
 ### Usage Billing
 
 `Sean Connery` decides to subscribe to the cloud service, and because he knows he is a heavy user, he decides to purchase the reserved instances, where one gets billed on a recurring basis (whether servers get used or not), and then gets billed for usage at a lower rate. 
