@@ -81,3 +81,13 @@ So, because we can have groups of subscriptions, and because each subscription g
 `Mathew Brown` first subscribes to a `reserved-vm-monthly-trial-bp` on `2015-08-01`. That subscription has a 14 days trial phase, which will expire on `2015-08-15`. 5 days later, `Mathew Brown` decides to purchase the add-on `backup-daily-monthly-trial-bp` which also has a 14 days trial phase. As a merchant we decided that when the trial period for the base subscription would expire, any add-on trial phase would also expire at the same time. The way to achieve that, is to configure the catalog with a `START_OF_BUNDLE` [PlanAlignmentCreate](https://github.com/killbill/killbill-api/blob/master/src/main/java/org/killbill/billing/catalog/api/PlanAlignmentCreate.java).
 
 **Exercise for the reader:** Check out the invoices and the timeline from `Mathew Brown` to verify that the add-on trial period for both subscriptions ended on `2015-08-15` although the second subscription started on `2015-08-06` and also had a 14 days trial period.
+
+### Cancellation Policies
+
+The system offers some policies to cancel subscriptions and define the behavior of when the cancelation of the service occurs (entitlement level), and when the cancelation of the billing occurs (subscription level in our Kill Bill terminology). Those policies can be defined at the catalog level, or overridden on a per call basis. The [policies](https://github.com/killbill/killbill-api/blob/master/src/main/java/org/killbill/billing/catalog/api/BillingActionPolicy.java) are a convenient way to specify to cancel immediately or at the end of the term (that is up to when the subscription was purchased for in-advance billing mode).
+
+In this example we will only focus on the effect of the billing policies:
+* 'Allison Greenwich' starts a subscription on `2015-08-01` and gets billed for the period of `2015-08-01` to `2015-09-01`. Then on `2015-09-01`, she gets billed for the next period and on `2015-09-11`, she cancels and because the catalog was configured to cancel `END_OF_TERM` she does not get any pro-ration credit for the period of `2015-09-11` to `2015-10-01`.
+* `Christian Lolipop` does the exact same thing, but instead of canceling through the merchant UI (with the default `END_OF_TERM`  policy), he calls the customer support and complains loud enough to make the rep perform a `IMMEDIATE` cancelation (rep can override the policy from  KAUI).
+
+**Exercise for the reader:** Check out the subscriptions and invoices for both 'Allison Greenwich' and `Christian Lolipop` and see the effect of the cancelation policy.
