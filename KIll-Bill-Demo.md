@@ -98,4 +98,4 @@ In this example we will only focus on the effect of the billing policies:
 
 `James Bond` on the other hand, is not sure about that cloud service provider, and decides to go for a pure usage model by purchasing the `on-demand-metal` product.
 
-**Exercise for the reader:**  Check that `James Bond` invoices and verify he only gets billed for the usage and check `Sean Connery` 's invoices and verify he is invoiced in-advance for the recurring subscription part and in-arrear of the usage piece.
+**Exercise for the reader:**  Check `James Bond`'s invoices and verify he only gets billed for the usage and check `Sean Connery`'s invoices and verify he is invoiced in-advance for the recurring subscription part and in-arrear of the usage piece.
