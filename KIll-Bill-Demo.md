@@ -71,3 +71,15 @@ Each product in the catalog can be defined with a specific [Billing Alignment](h
 The catalog can be configured using billing alignment sections to decide whether subscriptions should be billed independently (at different dates) or whether they should be grouped on a specific invoice. In that scenario, if all subscriptions were aligned at the `ACCOUNT` level, they would all be billed on the 1st of the month (default BCD chosen by the system based on when the first subscription was created). When the `ANNUAL` subscription gets created, the system would then pro-rate the ANNUAL to realign with the 1st of the month, and the customer would not necessarily understand why he does not pay for a full year. So in order to avoid that, we specified a `SUBSCRIPTION` level billing alignment for all the `ANNUAL` subscriptions.
 
 **Exercise for the reader:** Check out this invoices for `Pierre Quiroule` to see what happens...
+
+### Subscription Alignment
+
+The billing alignment defines the grouping of subscriptions across invoices.
+
+Each subscriptions is created based on a `Plan` definition from the catalog. The `Plan` definition may contain several `PlanPhase`s to define things like 14 days trial period, or a discounted period,... `Subscription`s can be grouped together in a `SubscriptionBundle` to provide some global control on the group, such as the ability to `pause` the whole group, `cancel` the whole group,...
+
+So, because we can have groups of subscriptions, and because each subscription goes through phases (trial, discount, evergreen,...), there is a need to define how things align with each other:
+
+`Mathew Brown` first subscribes to a `reserved-vm-monthly-trial-bp` on `2015-08-01`. That subscription has a 14 days trial phase, which will expire on `2015-08-15`. 5 days later, `Mathew Brown` decides to purchase the add-on `backup-daily-monthly-trial-bp` which also has a 14 days trial phase. As a merchant we decided that when the trial period for the base subscription would expire, any add-on trial phase would also expire at the same time. The way to achieve that, is to configure the catalog with `START_OF_BUNDLE` [PlanAlignmentCreate](https://github.com/killbill/killbill-api/blob/master/src/main/java/org/killbill/billing/catalog/api/PlanAlignmentCreate.java).
+
+**Exercise for the reader:** Check out the invoices and the timeline from `Mathew Brown` to verify that the add-on trial period for both subscriptions was on `2015-08-15`
