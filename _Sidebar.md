@@ -31,7 +31,8 @@
 * Plugins:
   * [Payment Plugins](https://github.com/killbill/killbill/wiki/Payment-plugins)
   * [Ruby Plugins](https://github.com/killbill/killbill-plugin-framework-ruby/blob/master/README.md)
-  * [Ruby Plugin Snippets](https://github.com/killbill/killbill-plugin-framework-ruby/wiki/Snippets)
+  * [Ruby Plugins snippets](https://github.com/killbill/killbill-plugin-framework-ruby/wiki/Snippets)
+  * [Ruby Plugins debugging](https://github.com/killbill/killbill/wiki/Ruby-plugins-debugging)
 * Development
   * [Contributing](https://github.com/killbill/killbill/wiki/Contribute)
   * [Getting Started With OSGI](https://github.com/killbill/killbill/wiki/Getting-started-with-Killbill-and-OSGI)
