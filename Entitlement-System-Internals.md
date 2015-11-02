@@ -55,7 +55,7 @@ In effect the `blocking_states` table now offers functionalites wider than the p
 ## Kill Bill Modules
 
 Two of the Kill Bill system modules rely on that mechanism to control the entitlement state associated with a subscription:
-* The `entitlement` module itself uses the service name `entitlement-service` to insert its own rows, as a result of `pausing` or `resuming` a bundle. It will also insert such a row when the user decides to cancel a subscription to make sure the state becomes `CANCELLED`.
+* The `entitlement` module itself uses the service name `entitlement-service` to insert its own rows. For example `pausing` or `resuming` a bundle translates into inserting the correct rows into the `blocking_states` table. The entitlement module would also insert such a row when the user decides to cancel a subscription to make sure the state becomes `CANCELLED`.
 * The `overdue` module will insert rows matching the `overdue.xml` configuration when the subscription transition through states. The overdue module knows how to interpret the state associated with each row and take appropriate actions. In addition it can leverage the `block_entitlement` flag to control the entitlement state. 
 
 ## Plugins and Third Party Services
