@@ -1,6 +1,6 @@
 # Overview and History
 
-Kill Bill has been designed from day one with an entitlement system. The idea behind it is to separate the billing view and the entitlement view (the service given to the user) attached to a subscription. There are many situations where the two views don't quite coincide: For example a user may be given access to a service (entitlement) prior being billed, or a user could cancel his subscription and yet the system might be configured to keep the billing running until the service was paid (EOT) to avoid pro-ration credit.
+Kill Bill has been designed from day one with an entitlement system. The idea behind it, is to separate the billing view and the entitlement view (i.e the service given to the user) attached to a subscription. There are many situations where the two views don't quite coincide: For example a user may be given access to a service (entitlement) prior being billed, or a user could cancel his subscription and yet the system might be configured to keep the billing running until the service was paid (EOT) to avoid pro-ration credit.
 
 Kill Bill can therefore be used to decide which user has access to a specific service, and at the same time (independently) compute the correct amount a given user should be charged.
 
@@ -12,7 +12,7 @@ The implementation of the entitlement module in Kill Bill is extremely powerful:
 Each row inserted has the following attributes:
 * `blockable_id` : The id of the object being blocked/unblocked (see `type` below)
 * `type` : The type of object being blocked (`ACCOUNT`, `SUBSCRIPTION_BUNDLE`, `SUBSCRIPTION`)
-* `state` : A opaque state that the service can interpret
+* `state` : An opaque state that the service can interpret
 * `service`: The service inserting the rows
 * `block_entitlement` : Whether the entitlement is being blocked or unblocked
 * `block_change` : Whether the user can make change (change  `Plan`,..) on the entitlement or not
@@ -47,16 +47,17 @@ Originally, the `blocking_states` table was meant for services to insert rows th
 
 The table now also includes a `block_billing` flag which also allows to block/unblock the billing associated to a specific type (`ACCOUNT`, `SUBSCRIPTION_BUNDLE`, `SUBSCRIPTION`). This mechanism can be seen as an overlay on top of the raw billing events to pause/resume billing. The invoicing system knows how to aggregate the raw billing events along with the `blocking_states` rows.
 
-In effect the `blocking_states` table now offers functionalites wider than the pure entitlement system (and could be seen by purist as a design violation).
+In effect the `blocking_states` table now offers functions wider than the pure entitlement system (and could be seen by purist as a design violation).
 
 
 # Use Cases
 
 ## Kill Bill Modules
 
-Two of the Kill Bill system modules rely on that mechanism to control the entitlement state associated with a subscription:
+
+Two of the Kill Bill system modules currently rely on that mechanism to control the entitlement state associated with a subscription:
 * The `entitlement` module itself uses the service name `entitlement-service` to insert its own rows. For example `pausing` or `resuming` a bundle translates into inserting the correct rows into the `blocking_states` table. The entitlement module would also insert such a row when the user decides to cancel a subscription to make sure the state becomes `CANCELLED`.
-* The `overdue` module will insert rows matching the `overdue.xml` configuration when the subscription transition through states. The overdue module knows how to interpret the state associated with each row and take appropriate actions. In addition it can leverage the `block_entitlement` flag to control the entitlement state. 
+* The `overdue` module will also insert rows matching the `overdue.xml` configuration when the subscription transitions through states. The overdue module knows how to interpret the state associated with each row and take appropriate actions. In addition it can leverage the `block_entitlement` flag to control the entitlement state. 
 
 ## Plugins and Third Party Services
 
