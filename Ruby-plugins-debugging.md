@@ -72,7 +72,7 @@
  * Remote root folder: /var/tmp/bundles/plugins/ruby/\<plugin\>/\<version\>/ROOT
  * Local port: 26162
  * Local root folder: \<path to your code\>
-5. Restart Kill Bill
+5. Restart Kill Bill with the Java property `-X+O`
 
 The Kill Bill startup sequence will stop at:
 ```
@@ -109,7 +109,7 @@ While RubyMine offers a nice GUI, it can quickly lose its context or have a hard
     rake killbill:deploy[true]
     ```
 
-5. Restart Kill Bill
+5. Restart Kill Bill with the Java property `-X+O`
 
 The Kill Bill startup sequence will stop until `ruby-debug` is connected. To launch it:
 
