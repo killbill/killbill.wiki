@@ -28,6 +28,7 @@
   * [Profiling](https://github.com/killbill/killbill/wiki/Kill-Bill-Profiling)
   * [RBAC](https://github.com/killbill/killbill/wiki/Role-Based-Access-Control-%28RBAC%29)
   * [Adding a new Kill Bill Plugin Api](https://github.com/killbill/killbill/wiki/Adding-a-new-Plugin-Api)
+  * [Entitlement System Internals](https://github.com/killbill/killbill/wiki/Entitlement-System-Internals)
 * Plugins:
   * [Payment Plugins](https://github.com/killbill/killbill/wiki/Payment-plugins)
   * [Ruby Plugins](https://github.com/killbill/killbill-plugin-framework-ruby/blob/master/README.md)
