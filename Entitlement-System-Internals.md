@@ -43,9 +43,9 @@ For example, if a given service `SVC` insert the following rows for the subscrip
 
 # Extensions
 
-Originally, the `blocking_states` table was meant for services to insert rows that the the service itself would know how to interpret (using the `state`) and that the system would know how to interpret by aggregating the `block_entitlement` flags across types and services to control the state of the entitlement.
+Originally, the `blocking_states` table was meant for services to insert rows that the service itself would know how to interpret (using the `state`) and that the system would know how to interpret by aggregating the `block_entitlement` flags across types and services to control the state of the entitlement.
 
-The table now also includes a `block_billing` flag which also allows to block/unblock the billing associated to a specific type (`ACCOUNT`, `SUBSCRIPTION_BUNDLE`, `SUBSCRIPTION`). This mechanism can be seen as an overlay on top of the row billing events to pause/resume billing. The invoicing system knows how to aggregate the raw billing events along with the `blocking_states` rows.
+The table now also includes a `block_billing` flag which also allows to block/unblock the billing associated to a specific type (`ACCOUNT`, `SUBSCRIPTION_BUNDLE`, `SUBSCRIPTION`). This mechanism can be seen as an overlay on top of the raw billing events to pause/resume billing. The invoicing system knows how to aggregate the raw billing events along with the `blocking_states` rows.
 
 In effect the `blocking_states` table now offers functionalites wider than the pure entitlement system (and could be seen by purist as a design violation).
 
