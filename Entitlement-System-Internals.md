@@ -41,6 +41,15 @@ For example, if a given service `SVC` insert the following rows for the subscrip
 * Time T1 : `SVC` block `S1` => `EntitlementState` associated to `S1` and `S2` would be `BLOCKED`
 * Time T2 : `SVC` unblock `A` => `EntitlementState` associated to `S1` is still `BLOCKED` but `S2` would now become `ACTIVE`
 
+# Extensions
+
+Originally, the `blocking_states` table was meant for services to insert rows that the the service itself would know how to interpret (using the `state`) and that the system would know how to interpret by aggregating the `block_entitlement` flags across types and services to control the state of the entitlement.
+
+The table now also includes a `block_billing` flag which also allows to block/unblock the billing associated to a specific type (`ACCOUNT`, `SUBSCRIPTION_BUNDLE`, `SUBSCRIPTION`). This mechanism can be seen as an overlay on top of the row billing events to pause/resume billing. The invoicing system knows how to aggregate the raw billing events along with the `blocking_states` rows.
+
+In effect the `blocking_states` table now offers functionalites wider than the pure entitlement system (and could be seen by purist as a design violation).
+
+
 # Use Cases
 
 ## Kill Bill Modules
@@ -49,12 +58,11 @@ Two of the Kill Bill system modules rely on that mechanism to control the entitl
 * The `entitlement` module itself uses the service name `entitlement-service` to insert its own rows, as a result of `pausing` or `resuming` a bundle. It will also insert such a row when the user decides to cancel a subscription to make sure the state becomes `CANCELLED`.
 * The `overdue` module will insert rows matching the `overdue.xml` configuration when the subscription transition through states. The overdue module knows how to interpret the state associated with each row and take appropriate actions. In addition it can leverage the `block_entitlement` flag to control the entitlement state. 
 
-## Plugins
+## Plugins and Third Party Services
 
-## Third Party Services
+Plugins (or third party services) can leverage the `blocking_states` mechanism through apis to control the entitlement (and also billing through the use the `block_billing` flag) associated with each subscription.
 
-
-
+Examples of such use case would be seen during a migration phase to control whether entitlement is active and when billing starts. 
 
 
  
