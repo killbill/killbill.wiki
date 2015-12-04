@@ -425,4 +425,4 @@ The JSON for all the payment bus events [has changed](https://github.com/killbil
 
 ## EhCache
 
-* Added new ehcache entries `account-immutable` and `account-bcd`
+* Added new ehcache entries `account-immutable`, `account-bcd` and `tenant`
