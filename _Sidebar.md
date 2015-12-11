@@ -18,7 +18,7 @@
   * [Release](https://github.com/killbill/killbill/wiki/Killbill-Release)
   * [Release Notes Template](https://github.com/killbill/killbill/wiki/GitHub-release-notes-template)
   * [API Changes](https://github.com/killbill/killbill/wiki/How-to-handle-API-changes)
-  * Migrations
+  * Version Migrations
     * [0.12 -> 0.14](https://github.com/killbill/killbill/wiki/Kill-Bill-Migration-0.12.x-to-0.14.x)
     * [0.14 -> 0.16](https://github.com/killbill/killbill/wiki/Kill-Bill-Migration-0.14.x-to-0.16.x)
 * Internals
