@@ -21,6 +21,7 @@
   * Version Migrations
     * [0.12 -> 0.14](https://github.com/killbill/killbill/wiki/Kill-Bill-Migration-0.12.x-to-0.14.x)
     * [0.14 -> 0.16](https://github.com/killbill/killbill/wiki/Kill-Bill-Migration-0.14.x-to-0.16.x)
+    * [0.16 -> 0.18](https://github.com/killbill/killbill/wiki/Kill-Bill-Migration-0.16.x-to-0.18.x)
 * Internals
   * [Navigating the Code](https://github.com/killbill/killbill/wiki/Navigating-the-Kill-Bill-codebase)
   * [Date, Time and Timezones](https://github.com/killbill/killbill/wiki/Date%2C-Datetime%2C-Timezone-and-time-Granularity-in-Kill-Bill)
