@@ -11,6 +11,7 @@
 | [Forte](https://www.forte.net/) | https://github.com/killbill/killbill-forte-plugin |
 | [Litle](https://litle.com) (Vantiv) | https://github.com/killbill/killbill-litle-plugin |
 | [Moneris](http://www.moneris.com/) | https://github.com/killbill/killbill-moneris-plugin |
+| [Orbital](http://www.chasepaymentech.com/payment_gateway.html) | https://github.com/killbill/killbill-orbital-plugin |
 | [PayPal](https://paypal.com) | https://github.com/killbill/killbill-paypal-express-plugin |
 | [PayU Latam](http://www.payulatam.com/) | https://github.com/killbill/killbill-payu-latam-plugin |
 | [QIWI](https://qiwi.com/) | https://github.com/killbill/killbill-qiwi-plugin |
