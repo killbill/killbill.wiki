@@ -16,3 +16,11 @@ The invoices table has a new column: `status`:
 alter table invoices add column status varchar(15) NOT NULL after currency;
 update invoices set status = 'COMMITTED';
 ```
+
+# Configuration Changes
+
+# API Changes
+
+## Plugin API Changes
+
+## JAXRS Changes
