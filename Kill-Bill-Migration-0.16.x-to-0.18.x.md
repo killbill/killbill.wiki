@@ -17,6 +17,12 @@ alter table invoices add column status varchar(15) NOT NULL after currency;
 update invoices set status = 'COMMITTED';
 ```
 
+The subscription_events table was modified to remove unused `requested_date`:
+
+```
+alter table subscription_events drop column requested_date;
+```
+
 # Configuration Changes
 
 # API Changes
@@ -31,12 +37,28 @@ update invoices set status = 'COMMITTED';
   * Removed unused subscription migration api 
 * Subscription APIs:
   * Enhanced subscription create apis to be able to specify both an `entitlementEffectiveDate` and a `billingEffectiveDate`
+  * Added new `EntitlementState.PENDING`
 * Low level `BlockingState` apis (See blog about [BlockingState](http://killbill.io/blog/blockingstate-abstractions/)):
   * Ability to add `BlockingState` entries
   * Ability to query `BlockingState` entries
 
-
 ## Plugin API Changes
+
+* Modified entitlement plugin apis to add missing operations
+
+## (External) BUS events
+
+* Added new events:
+  * `INVOICE_PAYMENT` : Sent when an payment occurred against an invoice
+  * `ADD_BLOCKING_STATE` (along with json `BlockingStateMetadata`) :  Sent on the effective date of the event (does not include entitlement `BlockingState` events which are sent as separate events
+  * `ENTITLEMENT_CREATION` : Sent when the entitlement associated to a subscription starts
+  * `ENTITLEMENT_CANCEL` : Sent when the entitlement associated to a subscription stops
+
+
+
+  * PAUSE_BUNDLE (previously PAUSE_SUBSCRIPTION)
+  * RESUME_BUNDLE (previously RESUME_SUBSCRIPTION)
+  * UPDATE_BUNDLE_EXTERNAL_KEY
 
 ## JAXRS Changes
 
