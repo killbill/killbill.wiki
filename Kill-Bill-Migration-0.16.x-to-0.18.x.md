@@ -44,7 +44,12 @@ alter table subscription_events drop column requested_date;
 
 ## Plugin API Changes
 
-* Modified entitlement plugin apis to add missing operations
+* Modified entitlement plugin apis to add missing operations:
+  * `ADD_BLOCKING_STATE`
+  * `PAUSE_BUNDLE` (previously PAUSE_SUBSCRIPTION)
+  * `RESUME_BUNDLE` (previously RESUME_SUBSCRIPTION)
+  * `UPDATE_BUNDLE_EXTERNAL_KEY`
+  * `UNCANCEL_SUBSCRIPTION`
 
 ## (External) BUS events
 
@@ -55,10 +60,6 @@ alter table subscription_events drop column requested_date;
   * `ENTITLEMENT_CANCEL` : Sent when the entitlement associated to a subscription stops
 
 
-
-  * PAUSE_BUNDLE (previously PAUSE_SUBSCRIPTION)
-  * RESUME_BUNDLE (previously RESUME_SUBSCRIPTION)
-  * UPDATE_BUNDLE_EXTERNAL_KEY
 
 ## JAXRS Changes
 
