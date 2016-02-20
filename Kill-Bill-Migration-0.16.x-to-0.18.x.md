@@ -21,6 +21,23 @@ update invoices set status = 'COMMITTED';
 
 # API Changes
 
+## Java API Changes
+
+* Catalog APIs:
+  * Enhanced `Plan` api to also return the `Pricelist` on which it was configured
+* Invoice APIs:
+  * Ability to set description when entering credit
+* Migration APIs [See migration doc](http://docs.killbill.io/0.16/migration_guide.html):
+  * Removed unused subscription migration api 
+* Subscription APIs:
+  * Enhanced subscription create apis to be able to specify both an `entitlementEffectiveDate` and a `billingEffectiveDate`
+* Low level `BlockingState` apis (See blog about [BlockingState](http://killbill.io/blog/blockingstate-abstractions/)):
+  * Ability to add `BlockingState` entries
+  * Ability to query `BlockingState` entries
+
+
 ## Plugin API Changes
 
 ## JAXRS Changes
+
+* `CreditResource` have a new `description` field
