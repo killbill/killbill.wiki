@@ -27,6 +27,11 @@ alter table subscription_events drop column requested_date;
 
 # API Changes
 
+Semantics change around dates:
+
+1. `DateTime` are not supported at the api level. Instead one must specify a `LocalDate` to be interpreted in the account timezone
+2. Passing null dates means the operation should occur right now; if not the date provided is used (and action will happen in the 24 hours window associated with that date, or immediately if this is set in the past)
+
 ## Java API Changes
 
 * Catalog APIs:
@@ -60,7 +65,9 @@ alter table subscription_events drop column requested_date;
   * `ENTITLEMENT_CANCEL` : Sent when the entitlement associated to a subscription stops
 
 
-
 ## JAXRS Changes
 
-* `CreditResource` have a new `description` field
+* New `description` field for model `CreditJson`
+* New query parameters `entitlementDate` and `billingDate` when creating subscription in `SubscriptionResource`(and deprecate `requestedDate`)
+* Added new query parameter `paymentControlPluginNames` in `PaymentResource`. It was missing on some apis (symmetry with other payment apis)
+
