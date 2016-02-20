@@ -402,6 +402,10 @@ The code for the bus and notificationQ have changed and we now export 3 modes (S
 * Default values for notification and bus events [have changed](https://github.com/killbill/killbill-commons/commit/e0ec0ca2c301bb3ea917e8f0328164c1b8f2a27e).
 * [Simplification for the configuration](https://github.com/killbill/killbill-commons/commit/0cb7b0e6ca84a5f9c1f11f6a8f58c76cacc8d916)   
 
+## EhCache
+
+* Added new ehcache entries `account-immutable`, `account-bcd` and `tenant`
+
 # Data Format
 
 The JSON for all the payment bus events [has changed](https://github.com/killbill/killbill/commit/ec0877ba12e75fd44719c2517204a021f179641c). The following new fields are now available on all 3 events (`PaymentInfoEvent`, `PaymentPluginErrorEvent`, `PaymentErrorEvent`):
@@ -423,7 +427,3 @@ The JSON for all the payment bus events [has changed](https://github.com/killbil
 
 * Added ability to return gzip responses when passing the `Accept-Encoding: gzip` header
 * Changed the invoiceDryRun endpoint
-
-## EhCache
-
-* Added new ehcache entries `account-immutable`, `account-bcd` and `tenant`
