@@ -30,7 +30,7 @@ alter table subscription_events drop column requested_date;
 alter table subscription_events drop column current_version;
 ```
 
-The rolled_up_usage table was modified to add new column tracking_id used for idempotency:
+The `rolled_up_usage` table was modified to add new column `tracking_id` used for idempotency:
 
 ```
 alter table rolled_up_usage add column tracking_id varchar(128) NOT NULL after amount;
