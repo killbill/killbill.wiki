@@ -55,6 +55,8 @@ Semantics change around dates:
   * Enhanced `Plan` api to also return the `Pricelist` on which it was configured
 * Invoice APIs:
   * Ability to set description when entering credit
+* Overdue APIs:
+  * Ability to retrieve the account `OverdueState`
 * Migration APIs [See migration doc](http://docs.killbill.io/0.16/migration_guide.html):
   * Removed unused subscription migration api 
 * Subscription APIs:
