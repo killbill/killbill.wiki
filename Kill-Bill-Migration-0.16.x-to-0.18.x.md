@@ -38,6 +38,10 @@ alter table rolled_up_usage add column tracking_id varchar(128) NOT NULL after a
 
 # Configuration Changes
 
+** EhCache
+
+Added new ehcache entries `tenant-config`.
+
 # API Changes
 
 Semantics change around dates:
