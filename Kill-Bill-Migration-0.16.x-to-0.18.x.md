@@ -89,4 +89,6 @@ Semantics change around dates:
 * New `description` field for model `CreditJson`
 * New query parameters `entitlementDate` and `billingDate` when creating subscription in `SubscriptionResource`(and deprecate `requestedDate`)
 * Added new query parameter `paymentControlPluginNames` in `PaymentResource`. It was missing on some apis (symmetry with other payment apis)
+* Added new apis to set and retrieve `BlockingState`
+
 
