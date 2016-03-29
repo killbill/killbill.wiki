@@ -36,6 +36,13 @@ The `rolled_up_usage` table was modified to add new column `tracking_id` used fo
 alter table rolled_up_usage add column tracking_id varchar(128) NOT NULL after amount;
 ```
 
+Constraints have been added on the `rolled_up_usage` table:
+
+```
+alter table rolled_up_usage change subscription_id subscription_id varchar(36) not null;
+alter table rolled_up_usage change unit_type unit_type varchar(255) not null;
+```
+
 # Configuration Changes
 
 ** EhCache
