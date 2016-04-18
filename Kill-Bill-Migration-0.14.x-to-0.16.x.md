@@ -355,7 +355,7 @@ alter table tenant_broadcasts modify user_token varchar(36);
 The invoice_payment table has a new column `success`:
 
 ```
-alter table invoice_payments add column success tinyint(1) after linked_invoice_payment_id;
+alter table invoice_payments add column success tinyint(1) default 1 after linked_invoice_payment_id;
 ```
 
 The invoice_items table has a new index:
