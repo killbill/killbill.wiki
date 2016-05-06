@@ -45,7 +45,7 @@ alter table rolled_up_usage change unit_type unit_type varchar(255) not null;
 
 # Configuration Changes
 
-** EhCache
+* EhCache
 
 Added new ehcache entries `tenant-config`.
 
@@ -97,5 +97,13 @@ Semantics change around dates:
 * New query parameters `entitlementDate` and `billingDate` when creating subscription in `SubscriptionResource`(and deprecate `requestedDate`)
 * Added new query parameter `paymentControlPluginNames` in `PaymentResource`. It was missing on some apis (symmetry with other payment apis)
 * Added new apis to set and retrieve `BlockingState`
+
+
+# Plugins
+
+We [renamed the wrong package name](https://github.com/killbill/killbill/issues/167) `org.killbill.killbill.osgi` to `org.killbill.billing.osgi` which probably means java plugins need to be recompiled:
+
+* Import statement from java code should be changed
+* The `Import-Package` section for the `maven-bundle-plugin` may need to be modified to import these new packages. Example in [analytics plugin](https://github.com/killbill/killbill-analytics-plugin/blob/work-for-release-0.17.0/pom.xml#L252)
 
 
