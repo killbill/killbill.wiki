@@ -23,11 +23,13 @@ alter table subscriptions drop column active_version;
 alter table subscriptions add column migrated bool NOT NULL default FALSE after charged_through_date;
 ```
 
-The subscription_events table was modified to remove unused `requested_date` and `current_version`:
+The subscription_events table was modified to remove unused `requested_date` and `current_version`; it also modified the length of `event_type` and added a new field `billing_cycle_day_local`:
 
 ```
 alter table subscription_events drop column requested_date;
 alter table subscription_events drop column current_version;
+alter table subscription_events change event_type event_type varchar(15) NOT NULL;
+alter table subscription_events add column billing_cycle_day_local int DEFAULT NULL after price_list_name;
 ```
 
 The `rolled_up_usage` table was modified to add new column `tracking_id` used for idempotency:
