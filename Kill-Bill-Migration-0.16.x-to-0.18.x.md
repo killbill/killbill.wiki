@@ -1,50 +1,3 @@
-## Database changes
-
-The accounts table has two new columns: `parent_account_id` and `is_payment_delegated_to_parent`:
-
-```
-alter table accounts add column parent_account_id varchar(36) DEFAULT NULL after billing_cycle_day_local;
-alter table accounts add column is_payment_delegated_to_parent boolean DEFAULT FALSE after parent_account_id;
-
-alter table account_history add column parent_account_id varchar(36) DEFAULT NULL after billing_cycle_day_local;
-alter table account_history add column is_payment_delegated_to_parent boolean DEFAULT FALSE after parent_account_id;
-```
-
-The invoices table has a new column: `status`:
-
-```
-alter table invoices add column status varchar(15) NOT NULL after currency;
-update invoices set status = 'COMMITTED';
-```
-
-The subscriptions table was modified to remove unused `active_version` and has new field `migrated`:
-```
-alter table subscriptions drop column active_version;
-alter table subscriptions add column migrated bool NOT NULL default FALSE after charged_through_date;
-```
-
-The subscription_events table was modified to remove unused `requested_date` and `current_version`; it also modified the length of `event_type` and added a new field `billing_cycle_day_local`:
-
-```
-alter table subscription_events drop column requested_date;
-alter table subscription_events drop column current_version;
-alter table subscription_events change event_type event_type varchar(15) NOT NULL;
-alter table subscription_events add column billing_cycle_day_local int DEFAULT NULL after price_list_name;
-```
-
-The `rolled_up_usage` table was modified to add new column `tracking_id` used for idempotency:
-
-```
-alter table rolled_up_usage add column tracking_id varchar(128) NOT NULL after amount;
-```
-
-Constraints have been added on the `rolled_up_usage` table:
-
-```
-alter table rolled_up_usage change subscription_id subscription_id varchar(36) not null;
-alter table rolled_up_usage change unit_type unit_type varchar(255) not null;
-```
-
 # Configuration Changes
 
 * EhCache
@@ -108,4 +61,7 @@ We [renamed the wrong package name](https://github.com/killbill/killbill/issues/
 * Import statement from java code should be changed
 * The `Import-Package` section for the `maven-bundle-plugin` may need to be modified to import these new packages. Example in [analytics plugin](https://github.com/killbill/killbill-analytics-plugin/blob/work-for-release-0.17.0/pom.xml#L252)
 
+# Database changes
+
+Started from `0.16.3`, we now provide migration scripts to migrate from one version to the next. See [database migration doc](http://docs.killbill.io/0.16/database_migrations.html) for more details.
 
