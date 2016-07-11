@@ -116,22 +116,22 @@ insert into schema_version (installed_rank, version, description, type, script, 
 
 BEGIN;
 drop index payment_methods_active_accnt on payment_methods;
-INSERT INTO `flyway_testing`.`schema_version` (`installed_rank`,`version`,`description`,`type`,`script`,`checksum`,`installed_by`,`execution_time`,`success`) VALUES (3,'20160324060345','revisit payment methods indexes 509','SQL','V20160324060345__revisit_payment_methods_indexes_509.sql',-1397525869,SUBSTRING_INDEX(USER(),'@',1),-1,true);
+INSERT INTO schema_version (`installed_rank`,`version`,`description`,`type`,`script`,`checksum`,`installed_by`,`execution_time`,`success`) VALUES (3,'20160324060345','revisit payment methods indexes 509','SQL','V20160324060345__revisit_payment_methods_indexes_509.sql',-1397525869,SUBSTRING_INDEX(USER(),'@',1),-1,true);
 alter table custom_fields modify field_name varchar(64) NOT NULL;
 alter table custom_field_history modify field_name varchar(64);
-INSERT INTO `flyway_testing`.`schema_version` (`installed_rank`,`version`,`description`,`type`,`script`,`checksum`,`installed_by`,`execution_time`,`success`) VALUES (4,'20160517224709','increase field name length','SQL','V20160517224709__increase_field_name_length.sql',1218796690,SUBSTRING_INDEX(USER(),'@',1),-1,true);
+INSERT INTO schema_version (`installed_rank`,`version`,`description`,`type`,`script`,`checksum`,`installed_by`,`execution_time`,`success`) VALUES (4,'20160517224709','increase field name length','SQL','V20160517224709__increase_field_name_length.sql',1218796690,SUBSTRING_INDEX(USER(),'@',1),-1,true);
 alter table subscriptions drop column active_version;
 alter table subscriptions add column migrated bool NOT NULL default FALSE after charged_through_date;
 alter table subscription_events drop column requested_date;
 alter table subscription_events drop column current_version;
-INSERT INTO `flyway_testing`.`schema_version` (`installed_rank`,`version`,`description`,`type`,`script`,`checksum`,`installed_by`,`execution_time`,`success`) VALUES (5,'20160915180903','cleanup 499','SQL','V20160915180903__cleanup_499.sql',1523191779,SUBSTRING_INDEX(USER(),'@',1),-1,true);
+INSERT INTO schema_version (`installed_rank`,`version`,`description`,`type`,`script`,`checksum`,`installed_by`,`execution_time`,`success`) VALUES (5,'20160915180903','cleanup 499','SQL','V20160915180903__cleanup_499.sql',1523191779,SUBSTRING_INDEX(USER(),'@',1),-1,true);
 alter table subscription_events change event_type event_type varchar(15) NOT NULL;
 alter table subscription_events add column billing_cycle_day_local int DEFAULT NULL after price_list_name;
-INSERT INTO `flyway_testing`.`schema_version` (`installed_rank`,`version`,`description`,`type`,`script`,`checksum`,`installed_by`,`execution_time`,`success`) VALUES (6,'20160915180904','bcd 546','SQL','V20160915180904__bcd_546.sql',-1780773441,SUBSTRING_INDEX(USER(),'@',1),-1,true);
+INSERT INTO schema_version (`installed_rank`,`version`,`description`,`type`,`script`,`checksum`,`installed_by`,`execution_time`,`success`) VALUES (6,'20160915180904','bcd 546','SQL','V20160915180904__bcd_546.sql',-1780773441,SUBSTRING_INDEX(USER(),'@',1),-1,true);
 alter table rolled_up_usage add column tracking_id varchar(128) NOT NULL after amount;
 alter table rolled_up_usage change subscription_id subscription_id varchar(36) not null;
 alter table rolled_up_usage change unit_type unit_type varchar(255) not null;
-INSERT INTO `flyway_testing`.`schema_version` (`installed_rank`,`version`,`description`,`type`,`script`,`checksum`,`installed_by`,`execution_time`,`success`) VALUES (7,'20160915180905','tracking id 502','SQL','V20160915180905__tracking_id_502.sql',-875563955,SUBSTRING_INDEX(USER(),'@',1),-1,true);
+INSERT INTO schema_version (`installed_rank`,`version`,`description`,`type`,`script`,`checksum`,`installed_by`,`execution_time`,`success`) VALUES (7,'20160915180905','tracking id 502','SQL','V20160915180905__tracking_id_502.sql',-875563955,SUBSTRING_INDEX(USER(),'@',1),-1,true);
 CREATE TABLE invoice_parent_children (
     record_id serial unique,
     id varchar(36) NOT NULL,
@@ -153,15 +153,15 @@ alter table invoices add column  parent_invoice bool NOT NULL DEFAULT FALSE afte
 alter table invoices modify target_date date;
 drop index invoices_account_target on invoices;
 create index invoices_account on invoices(account_id asc);
-INSERT INTO `flyway_testing`.`schema_version` (`installed_rank`,`version`,`description`,`type`,`script`,`checksum`,`installed_by`,`execution_time`,`success`) VALUES (8,'20163502123517','invoice ha 459','SQL','V20163502123517__invoice_ha_459.sql',-714151617,SUBSTRING_INDEX(USER(),'@',1),-1,true);
+INSERT INTO schema_version (`installed_rank`,`version`,`description`,`type`,`script`,`checksum`,`installed_by`,`execution_time`,`success`) VALUES (8,'20163502123517','invoice ha 459','SQL','V20163502123517__invoice_ha_459.sql',-714151617,SUBSTRING_INDEX(USER(),'@',1),-1,true);
 alter table accounts add column parent_account_id varchar(36) DEFAULT NULL after billing_cycle_day_local;
 alter table accounts add column is_payment_delegated_to_parent boolean DEFAULT FALSE after parent_account_id;
 alter table account_history add column parent_account_id varchar(36) DEFAULT NULL after billing_cycle_day_local;
 alter table account_history add column is_payment_delegated_to_parent boolean DEFAULT FALSE after parent_account_id;
-INSERT INTO `flyway_testing`.`schema_version` (`installed_rank`,`version`,`description`,`type`,`script`,`checksum`,`installed_by`,`execution_time`,`success`) VALUES (9,'20163917173936','parent account 456','SQL','V20163917173936__parent_account_456.sql',105762040,SUBSTRING_INDEX(USER(),'@',1),-1,true);
+INSERT INTO schema_version (`installed_rank`,`version`,`description`,`type`,`script`,`checksum`,`installed_by`,`execution_time`,`success`) VALUES (9,'20163917173936','parent account 456','SQL','V20163917173936__parent_account_456.sql',105762040,SUBSTRING_INDEX(USER(),'@',1),-1,true);
 alter table invoices add column status varchar(15) NOT NULL after currency;
 update invoices set status = 'COMMITTED';
-INSERT INTO `flyway_testing`.`schema_version` (`installed_rank`,`version`,`description`,`type`,`script`,`checksum`,`installed_by`,`execution_time`,`success`) VALUES (10,'20163917173937','invoice status 459','SQL','V20163917173937__invoice_status_459.sql',250252045,SUBSTRING_INDEX(USER(),'@',1),-1,true);
+INSERT INTO schema_version (`installed_rank`,`version`,`description`,`type`,`script`,`checksum`,`installed_by`,`execution_time`,`success`) VALUES (10,'20163917173937','invoice status 459','SQL','V20163917173937__invoice_status_459.sql',250252045,SUBSTRING_INDEX(USER(),'@',1),-1,true);
 COMMIT;
 ```
 
