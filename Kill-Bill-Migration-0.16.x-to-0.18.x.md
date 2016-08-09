@@ -32,6 +32,25 @@ Added new Ehcache entries `tenant-config` and `tenant-payment-state-machine-conf
 </cache>
 ```
 
+* Overdue
+
+The **controlTag** element was renamed and a new concept is implemented. OverdueCondition configuration contains now two ways to validate account tags for Overdue.
+ 
+1. **controlTagInclusion**: allow Overdue state if one of the account's tags match with this value.
+2. **controlTagExclusion**: exclude Overdue state if one of the account's tags match with this value.
+
+```XML
+<condition>
+    ...
+    <controlTagInclusion>MANUAL_PAY</controlTagInclusion>
+</condition>
+
+<condition>
+    ...
+    <controlTagExclusion>MANUAL_PAY</controlTagExclusion>
+</condition>
+```
+
 # API Changes
 
 Semantics change around dates:
