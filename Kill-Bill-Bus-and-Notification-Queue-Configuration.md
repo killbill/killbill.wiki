@@ -2,7 +2,7 @@
 
 ## Overview
 
-The notification across Kill Bill core services rely on a proprietary [bus event](http://killbill.io/blog/persistent-bus-in-kill-bill/). There are actually 2 buses, the **main** bus which is used by core services and an **external** bus which is used by plugins. The main reason for having 2 buses is that the main bus is critical for internal operations to work, and so we want to prevent plugin code that could interact with 3rd party system to block on long operations and impact the rest of the system.
+The notifications across Kill Bill core services rely on a proprietary [bus event](http://killbill.io/blog/persistent-bus-in-kill-bill/). There are actually 2 buses, the **main** bus which is used by core services and an **external** bus which is used by plugins. The main reason for having 2 buses is that the main bus is critical for internal operations to work, and so we want to prevent plugin code that could interact with 3rd party system to block on long operations and impact the rest of the system.
 
 There are 2 sets of two tables to manage those bus events:
 * For the **main** bus, a `bus_events` and a `bus_events_history` table
