@@ -3,7 +3,7 @@
 ## Invoices not generated
 
 * The bus might be mis-configured. See [Kill Bill Bus and Notification Queue Configuration](https://github.com/killbill/killbill/wiki/Kill-Bill-Bus-and-Notification-Queue-Configuration).
-* There is nothing to be generated. You can verify this by triggering an invoice generation manually through [POST /1.0/kb/invoices](http://killbill.io/api/#!/invoices/createFutureInvoice).
+* There is nothing to be generated. You can verify this by triggering an invoice generation manually through [POST /1.0/kb/invoices](http://killbill.io/api/#!/1.0kbinvoices/createFutureInvoice).
 
 ## Incorrect invoice items generated
 
