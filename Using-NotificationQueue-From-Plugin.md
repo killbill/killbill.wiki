@@ -80,7 +80,7 @@ Starting the queue will start the pool of thread that is attached to the queue. 
 
 Of course such lifecycle operations should also match the lifecycle of the plugin, the `start` and `stop` function defined in the activator. Note that failure to start the queue will have the effect to see such events in the `IN_PROCESSING` state but handler will never be called.
 
-* Queue Configuration
+# Operational Information
 
 For more information on configuring the queue, please refer to this [document](https://github.com/killbill/killbill/wiki/Kill-Bill-Bus-and-Notification-Queue-Configuration)
 
