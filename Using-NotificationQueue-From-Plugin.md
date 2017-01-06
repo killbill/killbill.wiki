@@ -66,7 +66,7 @@ Where `tablename` is the name of the plugin or something related that will be un
 
 A good example that shows how to wire things can be found in the [`start` method of the analytics plugin](https://github.com/killbill/killbill-analytics-plugin/blob/killbill-osgi-bundles-analytics-0.5.13/src/main/java/com/ning/billing/osgi/bundles/analytics/AnalyticsActivator.java#L64). We will see the following:
 
-1. Create the `NotificationQueueConfig` be replacing the `instanceName` with the desired value (e.g plugin name)
+1. Create the `NotificationQueueConfig` by replacing the `instanceName` with the desired value (e.g plugin name)
 2. Create the `DefaultNotificationQueueService` specifying the config for that queue
 3. Create the handler
 4. Create the queue
@@ -77,3 +77,5 @@ A good example that shows how to wire things can be found in the [`start` method
 Before this can happen the queue needs to be properly [started](https://github.com/killbill/killbill-commons/blob/master/queue/src/main/java/org/killbill/queue/api/QueueLifecycle.java#L22) and also [stopped](https://github.com/killbill/killbill-commons/blob/master/queue/src/main/java/org/killbill/queue/api/QueueLifecycle.java#L27) when the plugin stops.
 
 Starting the queue will start the pool of thread that is attached to the queue. The system will print a trace showing that such threads were started. Such threads should be visible by running a `jstack` command and looking for the following name: `config.getTableName() + "-th"`
+
+Of course such lifecycle operations should also match the lifecycle of the plugin, the `start` and `stop` function defined in the activator. Note that failure to start the queue will have the effect to see such events in the `IN_PROCESSING` state but handler will never be called.
