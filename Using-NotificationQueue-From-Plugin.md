@@ -2,12 +2,12 @@
 
 There are times when a plugin needs to queue some events for later/future processing. Such situations could be to handle certain bus events at a later time, or enqueue specific operations that have failed so they can be retried, ...
 
-In those situations, the plugin implementor has the choice to use its own mechanism, open source solutions,... and this all depends on the objectives (e.g persistent v.s non persistent) and the familiarity with certain frameworks.
+In those situations, the plugin implementor has the choice to use its own mechanism, use open source solutions,... and this all depends on the objectives (e.g persistent queue?) and the familiarity with certain frameworks.
 
 One possibility is to use the [NotificationQueue](https://github.com/killbill/killbill-commons/blob/master/queue/src/main/java/org/killbill/notificationq/api/NotificationQueue.java) abstraction that is already provided by Kill Bill framework.
 
 One needs to keep in mind that the use of such notification is rather internal to KB core but in some situations it is acceptable to use it from plugins with the following understanding:
-* This is should not be used for high throughput/low latency kind of situations, as the mechanism fundamentally stores events into the database and allows to dispatching to a specific handler
+* This is should not be used for high throughput/low latency kind of situations, as the mechanism fundamentally stores events into the database and allows to be dispatched to a specific handler
 * Improper use of such queue can have bad consequences for the rest of the system
 * It forces the plugin to know low level details (e.g `accountRecordId`)
 * Only a small number of queues should be created (1 or max 2 for a plugin) as they create some load on the system (each queue will have its own pool of thread for dispatching event notifications).
@@ -21,10 +21,10 @@ The goal of this documentation is to provide some guidelines on how to make it w
 
 Services can [create a new queue](https://github.com/killbill/killbill-commons/blob/master/queue/src/main/java/org/killbill/notificationq/api/NotificationQueueService.java#L72) and later use that queue to send (event) notifications and process such notifications.
 
-The creation of the queue will require he following parameters:
+The creation of the queue will require the following parameters:
 * `svcName` : A string that identifies the service (a good convention is the plugin name)
-* `queueName`: The name of the queue (a good convention is to use a string that describe its function)
-* `handler` : The handler that will be called back each time a notification is dispatched. the handler should be idempotent a the system ensures **at least one delivery**
+* `queueName`: The name of the queue (a good convention is to use a string that describes its function)
+* `handler` : The handler that will be called back each time a notification is dispatched. The handler should be idempotent as the system ensures **at least one delivery**
 
 The [handler](https://github.com/killbill/killbill-commons/blob/master/queue/src/main/java/org/killbill/notificationq/api/NotificationQueueService.java#L42) takes the following form:
 
@@ -43,12 +43,12 @@ The [handler](https://github.com/killbill/killbill-commons/blob/master/queue/src
     }
 ```
 
-* The `NotificationEvent` interface is a marker interface; the class implementation serializable using json. An example can be found [here](https://github.com/killbill/killbill-commons/blob/master/queue/src/main/java/org/killbill/notificationq/DefaultUUIDNotificationKey.java#L27).
-* `userToken` is a UUID of your choice that is passed when publishing events
+* The `NotificationEvent` interface is a marker interface; the class implementation **must be** serializable using json. An example can be found [here](https://github.com/killbill/killbill-commons/blob/master/queue/src/main/java/org/killbill/notificationq/DefaultUUIDNotificationKey.java#L27).
+* `userToken` is a UUID of your choice that is passed when publishing events.
 * `searchKey1` **must be** the `accountRecordId` attached to the account or null
 * `searchKey2` **must be** the `tenantRecordId` attached to the tenant or null (if operations is cross tenant, but very unlikely)
 
-Note that `accountRecordId` and `tenantRecordId` are usually not visible from plugins (instead the plugin will see the `accountId` and the `tenantId`. Such info can be retrieved using the following apis:
+Note that `accountRecordId` and `tenantRecordId` are usually not visible from plugins (instead the plugin will see the `accountId` and the `tenantId` which are UUID. However there is 1-1 mapping between those two ID (one being internal and the other being user visible) and info can be retrieved using the following apis:
 
 ```
 final CallContext callContext = ...
@@ -65,6 +65,7 @@ Each queue that is created at runtime by the system (whether a plugin or Kill Bi
 Where `tablename` is the name of the plugin or something related that will be unique and easily understood to be related to the given plugin. This value comes from the [configuration](https://github.com/killbill/killbill-commons/blob/master/queue/src/main/java/org/killbill/notificationq/api/NotificationQueueConfig.java#L87) associated with that queue. 
 
 A good example that shows how to wire things can be found in the [`start` method of the analytics plugin](https://github.com/killbill/killbill-analytics-plugin/blob/killbill-osgi-bundles-analytics-0.5.13/src/main/java/com/ning/billing/osgi/bundles/analytics/AnalyticsActivator.java#L64). We will see the following:
+
 1. Create the `NotificationQueueConfig` be replacing the `instanceName` with the desired value (e.g plugin name)
 2. Create the `DefaultNotificationQueueService` specifying the config for that queue
 3. Create the handler
