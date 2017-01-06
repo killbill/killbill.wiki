@@ -79,3 +79,10 @@ Before this can happen the queue needs to be properly [started](https://github.c
 Starting the queue will start the pool of thread that is attached to the queue. The system will print a trace showing that such threads were started. Such threads should be visible by running a `jstack` command and looking for the following name: `config.getTableName() + "-th"`
 
 Of course such lifecycle operations should also match the lifecycle of the plugin, the `start` and `stop` function defined in the activator. Note that failure to start the queue will have the effect to see such events in the `IN_PROCESSING` state but handler will never be called.
+
+* Queue Configuration
+
+For more information on configuring the queue, please refer to this [document](https://github.com/killbill/killbill/wiki/Kill-Bill-Bus-and-Notification-Queue-Configuration)
+
+
+
