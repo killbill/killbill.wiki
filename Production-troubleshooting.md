@@ -15,10 +15,10 @@
 
 # Exporting Account Data
 
-Kill Bill has an endpoint the allows you to export all of the data associated to a given (problematic) customer `Account`. 
+Kill Bill has an endpoint that allows you to export all of the data associated to a given (problematic) customer `Account`. 
 
 
-Assuming your typical tenant `bob/lazar`m and an `Account` whose `id` is `9a1870ea-daca-4c3f-b5af-22237fcd4ae6`, you would need to run the following command:
+Assuming your typical tenant `bob/lazar` and an `Account` whose `id` is `9a1870ea-daca-4c3f-b5af-22237fcd4ae6`, you would need to run the following command:
 
 ```
 curl -v \
