@@ -53,3 +53,8 @@ In this experiment, i verified that adding a method on the `Entitlement` api, wo
 
 I ran the experiment using the adyen plugin. I also tried using stripe plugin but could not complete it because of this [issues](https://github.com/killbill/killbill-plugin-framework-ruby/issues/60)
 
+# Conclusion
+
+It seems like adding **new api methods** to either our `KillbillApi` objects or other api interface is well handled by plugins, in the sense they keep working as expected without having to be regenerated. Of course such new apis are not available to the plugins until they get rebuild.
+
+
