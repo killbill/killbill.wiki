@@ -10,7 +10,7 @@ At the time of this writing the `OverdueApi` is not exported to plugins -- but [
 
 In this experiment i modified `killbill-platform` to export `OverdueApi`, and checked what was happening:
 
-Starting any of our ruby plugin would throw such exception:
+Starting any of our ruby plugin **would not work**.
 
 ```
 aused by: org.jruby.exceptions.RaiseException: (NameError) uninitialized constant Killbill::Plugin::Api::OverdueApi
@@ -23,3 +23,14 @@ aused by: org.jruby.exceptions.RaiseException: (NameError) uninitialized constan
 	at RUBY.to_class(/var/tmp/bundles2/plugins/ruby/killbill-stripe/4.1.0/ROOT/gems/gems/killbill-8.3.0/lib/killbill.rb:11)
 	at
 ```
+
+
+## Add a new method to an api File **not used** by the plugin
+
+In this experiment, i added a new method in the `Entitlement` class and started a a ruby payment plugin (e.g `stripe`), and verified the plugin loads fine and and work as expected.
+
+## Add a new method to an api File that **is used** by the plugin
+
+In this experiment, i added a new method in the the `PaymentApi` class, and verified that plugin loads fine and and work as expected. In addition, i made sure, such plugin calls a method from that api (e.g `getPayment()`), and that such call works as expected.
+
+
