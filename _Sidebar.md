@@ -37,6 +37,7 @@
   * [Ruby Plugins snippets](https://github.com/killbill/killbill-plugin-framework-ruby/wiki/Snippets)
   * [Ruby Plugins debugging](https://github.com/killbill/killbill/wiki/Ruby-plugins-debugging)
   * [Using NotificationQueue From Plugin](https://github.com/killbill/killbill/wiki/Using-NotificationQueue-From-Plugin)
+  * [Plugin Compatibility With API Changes](https://github.com/killbill/killbill/wiki/Plugin-Compatibility-with-API-changes)
 * Development
   * [Contributing](https://github.com/killbill/killbill/wiki/Contribute)
   * [Getting Started With OSGI](https://github.com/killbill/killbill/wiki/Getting-started-with-Killbill-and-OSGI)
