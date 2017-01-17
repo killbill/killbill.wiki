@@ -51,4 +51,5 @@ Skipped: (see next case)
 
 In this experiment, i verified that adding a method on the `Entitlement` api, would not prevent the plugin to first retrieve `Entitlement` objects and second make api calls on this object.
 
+I ran the experiment using the adyen plugin. I also tried using stripe plugin but could not complete it because of this [issues](https://github.com/killbill/killbill-plugin-framework-ruby/issues/60)
 
