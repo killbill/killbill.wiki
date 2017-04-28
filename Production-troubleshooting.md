@@ -2,6 +2,8 @@ If you think you have found a bug, please reach out to the [mailing-list](https:
 
 # Common Issues
 
+Make sure to go through our [pre and post deployment checklist](http://docs.killbill.io/latest/userguide_deployment.html#_pre_and_post_deployment_checklist) first.
+
 ## Invoices
 
 ### Invoices not generated
@@ -17,11 +19,16 @@ If you think you have found a bug, please reach out to the [mailing-list](https:
 
 Make sure you have [KPM](https://github.com/killbill/killbill-cloud/tree/master/kpm) 0.5.0 (or later).
 
-## Exporting account data
+**When reporting issues on the mailing-list, please attach the output of the following commands:**
 
+## Exporting account data
+ 
 ```
 kpm account --export=ACCOUNT_ID --killbill-api-credentials=Ivan Getting --killbill-credentials=admin password --killbill-url=http://127.0.0.1:8080
 ```
+
+* Replace `ACCOUNT_ID` with the account id (UUID) of a problematic account.
+* Update `--killbill-api-credentials`, `--killbill-credentials` and `--killbill-url` as needed.
 
 ## Exporting system information
 
@@ -29,7 +36,11 @@ kpm account --export=ACCOUNT_ID --killbill-api-credentials=Ivan Getting --killbi
 kpm system --bundles-dir=/var/tmp/bundles --killbill-web-path=/var/tmp/tomcat/webapps/ROOT/
 ```
 
+* Update `--bundles-dir` and `--killbill-web-path` as needed.
+
 ## Exporting config
+
+_Will be available in the next KPM release._
 
 ```
 kpm config --killbill-api-credentials=Ivan Getting --killbill-credentials=admin password --killbill-url=http://127.0.0.1:8080
