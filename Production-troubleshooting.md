@@ -45,3 +45,5 @@ _Will be available in the next KPM release._
 ```
 kpm config --killbill-api-credentials=Ivan Getting --killbill-credentials=admin password --killbill-url=http://127.0.0.1:8080
 ```
+
+* Update `--killbill-api-credentials`, `--killbill-credentials` and `--killbill-url` as needed.
