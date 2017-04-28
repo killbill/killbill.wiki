@@ -4,4 +4,4 @@ The Kill Bill wiki contains documentation that is mostly targeted to Kill Bill A
 
 Our main documentation is available at [http://docs.killbill.io/](http://docs.killbill.io/).
 
-For help, reach out to our [mailing-list](https://groups.google.com/forum/#!forum/killbilling-users).
+**For help, reach out to our [mailing-list](https://groups.google.com/forum/#!forum/killbilling-users). Make sure to read our [troubleshooting](https://github.com/killbill/killbill/wiki/Production-troubleshooting) guide first.**
