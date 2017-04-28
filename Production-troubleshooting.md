@@ -27,3 +27,9 @@ kpm account --export=ACCOUNT_ID --killbill-api-credentials=Ivan Getting --killbi
 ```
 kpm system --bundles-dir=/var/tmp/bundles --killbill-web-path=/var/tmp/tomcat/webapps/ROOT/
 ```
+
+## Exporting config
+
+```
+kpm config --killbill-api-credentials=Ivan Getting --killbill-credentials=admin password --killbill-url=http://127.0.0.1:8080
+```
