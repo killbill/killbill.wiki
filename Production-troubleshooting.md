@@ -19,7 +19,7 @@ Make sure you have [KPM](https://github.com/killbill/killbill-cloud/tree/master/
 ## Exporting Account data
 
 ```
-kpm account --export=ACCOUNT_ID
+kpm account --export=ACCOUNT_ID --killbill-api-credentials=Ivan Getting --killbill-credentials=admin password --killbill-url=http://127.0.0.1:8080
 ```
 
 ## Exporting System information
