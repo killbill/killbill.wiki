@@ -1,3 +1,5 @@
+If you think you have found a bug, please reach out to the [mailing-list](https://groups.google.com/forum/#!forum/killbilling-users) first. See also our tips for [reporting bugs](https://github.com/killbill/killbill/blob/master/.github/CONTRIBUTING.md).
+
 # Common Issues
 
 ## Invoices
@@ -10,7 +12,6 @@
 ### Incorrect invoice items generated
 
 * Verify your catalog configuration, as it drives the subscription Bill Cycle Day (BCD) and eventually invoicing.
-* If you think it's a bug, please reach out to the [mailing-list](https://groups.google.com/forum/#!forum/killbilling-users) (see our tips for [reporting bugs](https://github.com/killbill/killbill/blob/master/.github/CONTRIBUTING.md)).
 
 # Debugging issues
 
