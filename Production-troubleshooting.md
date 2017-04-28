@@ -25,5 +25,5 @@ kpm account --export=ACCOUNT_ID --killbill-api-credentials=Ivan Getting --killbi
 ## Exporting system information
 
 ```
-kpm system
+kpm system --bundles-dir=/var/tmp/bundles --killbill-web-path=/var/tmp/tomcat/webapps/ROOT/
 ```
