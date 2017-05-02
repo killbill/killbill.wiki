@@ -24,7 +24,7 @@ Make sure you have [KPM](https://github.com/killbill/killbill-cloud/tree/master/
 ## Exporting account data
  
 ```
-kpm account --export=ACCOUNT_ID --killbill-api-credentials=Ivan Getting --killbill-credentials=admin password --killbill-url=http://127.0.0.1:8080
+kpm account --export=ACCOUNT_ID --killbill-api-credentials=bob lazar --killbill-credentials=admin password --killbill-url=http://127.0.0.1:8080
 ```
 
 * Replace `ACCOUNT_ID` with the account id (UUID) of a problematic account.
@@ -43,7 +43,7 @@ kpm system --bundles-dir=/var/tmp/bundles --killbill-web-path=/var/tmp/tomcat/we
 _Will be available in the next KPM release._
 
 ```
-kpm config --killbill-api-credentials=Ivan Getting --killbill-credentials=admin password --killbill-url=http://127.0.0.1:8080
+kpm config --killbill-api-credentials=bob lazar --killbill-credentials=admin password --killbill-url=http://127.0.0.1:8080
 ```
 
 * Update `--killbill-api-credentials`, `--killbill-credentials` and `--killbill-url` as needed.
