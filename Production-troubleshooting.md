@@ -43,7 +43,7 @@ kpm system --bundles-dir=/var/tmp/bundles --killbill-web-path=/var/tmp/tomcat/we
 _Will be available in the next KPM release._
 
 ```
-kpm config --killbill-api-credentials=bob lazar --killbill-credentials=admin password --killbill-url=http://127.0.0.1:8080
+kpm tenant_config --killbill-api-credentials=bob lazar --killbill-credentials=admin password --killbill-url=http://127.0.0.1:8080
 ```
 
 * Update `--killbill-api-credentials`, `--killbill-credentials` and `--killbill-url` as needed.
