@@ -17,7 +17,7 @@ Make sure to go through our [pre and post deployment checklist](http://docs.kill
 
 # Debugging issues
 
-Make sure you have [KPM](https://github.com/killbill/killbill-cloud/tree/master/kpm) 0.5.0 (or later).
+Make sure you have [KPM](https://github.com/killbill/killbill-cloud/tree/master/kpm) 0.5.1 (or later).
 
 **When reporting issues on the mailing-list, please attach the output of the following commands:**
 
@@ -39,8 +39,6 @@ kpm system --bundles-dir=/var/tmp/bundles --killbill-web-path=/var/tmp/tomcat/we
 * Update `--bundles-dir` and `--killbill-web-path` as needed.
 
 ## Exporting config
-
-_Will be available in the next KPM release._
 
 ```
 kpm tenant_config --killbill-api-credentials=bob lazar --killbill-credentials=admin password --killbill-url=http://127.0.0.1:8080
