@@ -1,7 +1,7 @@
 * External Documentation
-  * [Kill Bill Platform manual](http://docs.killbill.io/0.16/userguide_platform.html)
-  * [Subscription Billing manual](http://docs.killbill.io/0.16/userguide_subscription.html)
-  * [Payments Platform manual](http://docs.killbill.io/0.16/userguide_payment.html)
+  * [Kill Bill Platform manual](http://docs.killbill.io/latest/userguide_platform.html)
+  * [Subscription Billing manual](http://docs.killbill.io/latest/userguide_subscription.html)
+  * [Payments Platform manual](http://docs.killbill.io/latest/userguide_payment.html)
   * [Tutorials](http://docs.killbill.io/)
   * [Screencasts](https://www.youtube.com/channel/UChXICgGipKvJbtzKfM1SNoQ)
   * [Features list](http://killbill.io/features)
