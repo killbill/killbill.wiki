@@ -33,7 +33,7 @@ kpm account --export=ACCOUNT_ID --killbill-api-credentials=bob lazar --killbill-
 ## Exporting system information
 
 ```
-kpm system --bundles-dir=/var/tmp/bundles --killbill-web-path=/var/tmp/tomcat/webapps/ROOT/
+kpm system --as-json --bundles-dir=/var/tmp/bundles --killbill-web-path=/var/tmp/tomcat/webapps/ROOT/
 ```
 
 * Update `--bundles-dir` and `--killbill-web-path` as needed.
