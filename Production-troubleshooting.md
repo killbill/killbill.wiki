@@ -17,36 +17,9 @@ Make sure to go through our [pre and post deployment checklist](http://docs.kill
 
 # Debugging issues
 
-Make sure you have [KPM](https://github.com/killbill/killbill-cloud/tree/master/kpm) 0.5.1 (or later).
+Make sure you have [KPM](https://github.com/killbill/killbill-cloud/tree/master/kpm) 0.6.0 (or later).
 
-**When reporting issues on the mailing-list, please attach the output of the following commands:**
-
-## Exporting account data
- 
-```
-kpm account --export=ACCOUNT_ID --killbill-api-credentials=bob lazar --killbill-credentials=admin password --killbill-url=http://127.0.0.1:8080
-```
-
-* Replace `ACCOUNT_ID` with the account id (UUID) of a problematic account.
-* Update `--killbill-api-credentials`, `--killbill-credentials` and `--killbill-url` as needed.
-
-## Exporting system information
-
-```
-kpm system --as-json --bundles-dir=/var/tmp/bundles --killbill-web-path=/var/tmp/tomcat/webapps/ROOT/
-```
-
-* Update `--bundles-dir` and `--killbill-web-path` as needed.
-
-## Exporting config
-
-```
-kpm tenant_config --killbill-api-credentials=bob lazar --killbill-credentials=admin password --killbill-url=http://127.0.0.1:8080
-```
-
-* Update `--killbill-api-credentials`, `--killbill-credentials` and `--killbill-url` as needed.
-
-## Diagnostic file
+**When reporting issues on the mailing-list, please attach the output of the following command:**
 
 ```
 kpm diagnostic --killbill-api-credentials=bob lazar \
@@ -58,3 +31,30 @@ kpm diagnostic --killbill-api-credentials=bob lazar \
                --log-dir=/var/lib/tomcat7/logs \
                --export=ACCOUNT_ID
 ```
+
+## Lower-level commands
+
+### Exporting account data
+ 
+```
+kpm account --export=ACCOUNT_ID --killbill-api-credentials=bob lazar --killbill-credentials=admin password --killbill-url=http://127.0.0.1:8080
+```
+
+* Replace `ACCOUNT_ID` with the account id (UUID) of a problematic account.
+* Update `--killbill-api-credentials`, `--killbill-credentials` and `--killbill-url` as needed.
+
+### Exporting system information
+
+```
+kpm system --as-json --bundles-dir=/var/tmp/bundles --killbill-web-path=/var/tmp/tomcat/webapps/ROOT/
+```
+
+* Update `--bundles-dir` and `--killbill-web-path` as needed.
+
+### Exporting config
+
+```
+kpm tenant_config --killbill-api-credentials=bob lazar --killbill-credentials=admin password --killbill-url=http://127.0.0.1:8080
+```
+
+* Update `--killbill-api-credentials`, `--killbill-credentials` and `--killbill-url` as needed.
