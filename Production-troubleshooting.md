@@ -29,7 +29,7 @@ kpm diagnostic --killbill-api-credentials=bob lazar \
                --killbill-web-path=/var/lib/tomcat7/webapps/ROOT/ \
                --kaui-web-path=/var/lib/tomcat7/webapps/ROOT/ \
                --log-dir=/var/lib/tomcat7/logs \
-               --export=ACCOUNT_ID
+               --account_export=ACCOUNT_ID
 ```
 
 ## Lower-level commands
