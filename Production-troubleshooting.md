@@ -25,7 +25,6 @@ Make sure you have [KPM](https://github.com/killbill/killbill-cloud/tree/master/
 kpm diagnostic --killbill-api-credentials=bob lazar \
                --killbill-credentials=admin password \
                --killbill-url=http://127.0.0.1:8080 \
-               --bundles-dir=/var/tmp/bundles \
                --killbill-web-path=/var/lib/tomcat7/webapps/ROOT/ \
                --kaui-web-path=/var/lib/tomcat7/webapps/ROOT/ \
                --log-dir=/var/lib/tomcat7/logs \
