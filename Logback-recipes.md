@@ -9,12 +9,15 @@ If you are passing PANs via plugin properties, make sure to disable query parame
 ## Redirect plugin logs to a different file
 
 ```
-<configuration>
+<configuration debug="true">
     <appender name="MAIN" class="ch.qos.logback.core.rolling.RollingFileAppender">
         <filter class="ch.qos.logback.core.filter.EvaluatorFilter">
             <evaluator name="loggingTaskEval">
                 <expression>
+                <![CDATA[
+                    message!=null &&
                     message.contains("[cybersource-plugin]")
+                ]]>
                 </expression>
             </evaluator>
             <OnMatch>DENY</OnMatch>
@@ -37,7 +40,10 @@ If you are passing PANs via plugin properties, make sure to disable query parame
         <filter class="ch.qos.logback.core.filter.EvaluatorFilter">
             <evaluator name="loggingTaskEval">
                 <expression>
+                <![CDATA[
+                    message!=null &&
                     message.contains("[cybersource-plugin]")
+                ]]>
                 </expression>
             </evaluator>
             <OnMismatch>DENY</OnMismatch>
