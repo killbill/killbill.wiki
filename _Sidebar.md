@@ -41,6 +41,7 @@
 * Development
   * [Contributing](https://github.com/killbill/killbill/wiki/Contribute)
   * [Getting Started With OSGI](https://github.com/killbill/killbill/wiki/Getting-started-with-Killbill-and-OSGI)
+  * [Eclipse Setup](https://github.com/killbill/killbill/wiki/Eclipse-setup)
 * Demos
   * [Kill Bill SAAS Demo](https://github.com/killbill/killbill/wiki/Kill-Bill-Demo)
 * Dev Notes
