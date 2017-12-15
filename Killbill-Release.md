@@ -81,7 +81,7 @@ mvn -DconnectionUrl=scm:git:git@github.com:killbill/killbill.git -Dtag=your_tag 
 * If `release:perform` fails because of Sonatype issues during the 'Closing staging repository...' stage, wait between 30 and 40 minutes - the operation should finish in the background. If it doesn't and/or the repository is dropped, try the following switches:
 
   ```
-mvn -DkeepStagingRepositoryOnFailure=true -DkeepStagingRepositoryOnCloseRuleFailure=true -DautoReleaseAfterClose=true -DstagingProgressTimeoutMinutes=20 -DconnectionUrl=scm:git:git@github.com:killbill/killbill.git -Dtag=your_tag release:perfom
+mvn -DkeepStagingRepositoryOnFailure=true -DkeepStagingRepositoryOnCloseRuleFailure=true -DautoReleaseAfterClose=true -DstagingProgressTimeoutMinutes=20 -DconnectionUrl=scm:git:git@github.com:killbill/killbill.git -Dtag=your_tag release:perform
   ```
 * If the timeout happens during the 'Remote staging repositories are being released...' stage, wait again between 30 and 40 minutes - the operation should finish in the background. If it doesn't, try going to the UI and close it.
 * If the release fails with signature errors, e.g.:
