@@ -47,6 +47,6 @@
 * Dev Notes
   * [JMeter Setup](https://github.com/killbill/killbill/wiki/JMeter-setup)
   * [MySQL Tips](https://github.com/killbill/killbill/wiki/MySQL-tips)
-  * [PostgreSQL Tips](https://github.com/killbill/killbill/wiki/PostgreSQL-tips)
+  * [PostgreSQL Dev Setup](https://github.com/killbill/killbill/wiki/PostgreSQL-dev-setup)
   * [Kill Bill Packaging](https://github.com/killbill/killbill/wiki/How-to-package-Kill-Bill-with-plugins)
   * [Useful SQL Queries](https://github.com/killbill/killbill/wiki/Useful-SQL-queries)
