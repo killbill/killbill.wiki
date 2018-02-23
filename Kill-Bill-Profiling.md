@@ -21,9 +21,9 @@ The time is extracted from a [jersey filter](https://github.com/killbill/killbil
 
 We are relying on AOP to profile each of our api calls. We are injecting a [guice AOP module](https://github.com/killbill/killbill/blob/killbill-0.19.3/util/src/main/java/org/killbill/billing/util/glue/KillbillApiAopModule.java#L49) to profile each of our api call. The time returned does not include the extra time spent to dispatch the request using the AOP handler.
 
-In addition, there is another [AOP module](https://github.com/killbill/killbill/blob/killbill-0.19.3/util/src/main/java/org/killbill/billing/util/glue/KillBillShiroAopModule.java#L45) that is used to validate the user has the right set of permissions to execute this call. Since this occurs prior we do the profiling this time is currently not included the profiling of the api call.
+In addition, there is another [AOP module](https://github.com/killbill/killbill/blob/killbill-0.19.3/util/src/main/java/org/killbill/billing/util/glue/KillBillShiroAopModule.java#L45) that is used to validate the user has the right set of permissions to execute this call. Since this occurs prior we do the profiling this time is currently not included in the profiling of the api call.
 
-Finally when making api calls from plugin there may be also a small overhead to go through OSGI layer and this time is also not included.
+Finally when making api calls from plugins, there may be also a small overhead to go through OSGI layer and this time is also not included.
 
 ## DOA Profiling
 
