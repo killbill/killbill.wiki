@@ -30,15 +30,15 @@ Finally when making api calls from plugins, there may be also a small overhead t
 Most of the requests issued from Kill Bill Dao (e.g `DefaultPaymentDao`) classes follow the same mechanism:
 1. A transaction is started by calling the `execute` method of the [EntitySqlDaoTransactionalJdbiWrapper](https://github.com/killbill/killbill/blob/killbill-0.19.3/util/src/main/java/org/killbill/billing/util/entity/dao/EntitySqlDaoTransactionalJdbiWrapper.java#L84). Here we create a `Handle`, essentially retrieving a database connection. The time taken to get the connection can be profiled by using the `DAO_CONNECTION` mask.
 2. Then, a jdbi transaction is started using cglib, and this transaction is actually run through a series of handlers, such as our [RestartTransactionRunner](https://github.com/killbill/killbill-commons/blob/killbill-commons-0.21.6/jdbi/src/main/java/org/killbill/commons/jdbi/transaction/RestartTransactionRunner.java). This extra time, is not being measured by our profiling layer.
-3. Finally, for each sql operation within the transaction, we also proxy the calls using of the java `Proxy` mechanism, and so all those calls are funneled trough the associated [invocation handler](EntitySqlDaoWrapperInvocationHandler), and this is where the timing associated to the `DAO` (and `DAO_DETAILS`) mask is taken.
+3. Finally, for each sql operation within the transaction, we also proxy the calls using the java `Proxy` mechanism, and so all those calls are funneled trough the associated [invocation handler](EntitySqlDaoWrapperInvocationHandler), and this is where the timing associated to the `DAO` (and `DAO_DETAILS`) mask is taken.
 
-Note that the profiling time reported by the `API` mask -- since it supersedes  all dao calls will include everything described above. Therefore it is possible to see an api that would only make a dao call take slightly longer than the dao call itself.
+Note that the profiling time reported by the `API` mask -- since it supersedes  all dao calls-- will include everything described above. Therefore it is possible to see an api that would only make a dao call take slightly longer than the dao call itself.
 
 The `DAO` mask will take the total time it takes to run the invocation handler invoke method. Because there are several paths, we also include the option to return `DAO_DETAILS`:
 
-In most cases we will have a profiling entry `DAO_DETAILS:<method> (raw)` that only profile the call requested.
+In most cases we will have a profiling entry `DAO_DETAILS:<method> (raw)` that only profiles the call requested.
 
-* In the case of an insert, update, deletion, the code will also update audit logs, and history table. In this case, we will also see a profiling entry `DAO_DETAILS:<method> (history/audit)` will return the time it took to create the additional records in these tables. 
+* In the case of an insert, update, deletion, the code will also update audit logs, and history table. In this case, we will also see a profiling entry `DAO_DETAILS:<method> (history/audit)` that will return the time it took to create the additional records in these tables. 
 
 * In the case of a cacheable query -- e.g return a `record_id` associated to an object `uuid`, we may return the result from the cache and so this is the only case where `DAO_DETAILS:<method>:raw` will not be printed.
 
