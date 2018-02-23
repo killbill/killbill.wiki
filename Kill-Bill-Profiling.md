@@ -4,52 +4,74 @@
 Kill Bill has some built in support to profile incoming calls. The mechanism is based on HTTP headers that need to be set to specify what needs to be profiled, and as a result, a new HTTP header is returned.
 
 In order to return profiling information, one needs to add the HTTP header `X-Killbill-Profiling-Req` and specify which calls should be instrumented: Today we support either:
-* JAXRS : The HTTP call will be returned with the time spent in the call
+* JAXRS : The HTTP call will be returned with the time spent in the call. 
 * API : Any Kill Bill API call will be returned with the time spent in the call
 * DAO : Any Kill Bill DAO (request to database) call will be returned with the time spent in the call
 * DAO_DETAILS : Any Kill Bill DAO (request to database) call along with specifics about time time spent for audit/history and caching will be returned with the time spent in the call
+* DAO_CONNECTION: The time spent trying to acquire a database connection
+* GLOCK: The time spent trying to acquire the global (`Account`) lock
 * PLUGIN : Any Kill Bill call spent when calling a plugin will be returned with the time spent in the call
+
+
+## JAXRS Profiling
+
+The time is extracted from a [jersey filter](https://github.com/killbill/killbill/blob/killbill-0.19.3/profiles/killbill/src/main/java/org/killbill/billing/server/filters/ProfilingContainerResponseFilter.java#L53), so it should be very close to the time spent into the JAXRS application handler, not taking into account the time spent in the container itself -- jetty, tomcat, ...
+
+## API Profiling
+
+We are relying on AOP to profile each of our api calls. We are injecting a [guice AOP module](https://github.com/killbill/killbill/blob/killbill-0.19.3/util/src/main/java/org/killbill/billing/util/glue/KillbillApiAopModule.java#L49) to profile each of our api call. The time returned does not include the extra time spent to dispatch the request using the AOP handler.
+
+In addition, there is another [AOP module](https://github.com/killbill/killbill/blob/killbill-0.19.3/util/src/main/java/org/killbill/billing/util/glue/KillBillShiroAopModule.java#L45) that is used to validate the user has the right set of permissions to execute this call. Since this occurs prior we do the profiling this time is currently not included the profiling of the api call.
+
+Finally when making api calls from plugin there may be also a small overhead to go through OSGI layer and this time is also not included.
+
+## DOA Profiling
+
+Most of the requests issued from Kill Bill Dao (e.g `DefaultPaymentDao`) classes follow the same mechanism:
+1. A transaction is started by calling the `execute` method of the [EntitySqlDaoTransactionalJdbiWrapper](https://github.com/killbill/killbill/blob/killbill-0.19.3/util/src/main/java/org/killbill/billing/util/entity/dao/EntitySqlDaoTransactionalJdbiWrapper.java#L84). Here we create a `Handle`, essentially retrieving a database connection. The time taken to get the connection can be profiled by using the `DAO_CONNECTION` mask.
+2. Then, a jdbi transaction is started using cglib, and this transaction is actually run through a series of handlers, such as our [RestartTransactionRunner](https://github.com/killbill/killbill-commons/blob/killbill-commons-0.21.6/jdbi/src/main/java/org/killbill/commons/jdbi/transaction/RestartTransactionRunner.java). This extra time, is not being measured by our profiling layer.
+3. Finally, for each sql operation within the transaction, we also proxy the calls using of the java `Proxy` mechanism, and so all those calls are funneled trough the associated [invocation handler](EntitySqlDaoWrapperInvocationHandler), and this is where the timing associated to the `DAO` (and `DAO_DETAILS`) mask is taken.
+
+Note that the profiling time reported by the `API` mask -- since it supersedes  all dao calls will include everything described above. Therefore it is possible to see an api that would only make a dao call take slightly longer than the dao call itself.
+
+The `DAO` mask will take the total time it takes to run the invocation handler invoke method. Because there are several paths, we also include the option to return `DAO_DETAILS`:
+
+In most cases we will have a profiling entry `DAO_DETAILS:<method> (raw)` that only profile the call requested.
+
+* In the case of an insert, update, deletion, the code will also update audit logs, and history table. In this case, we will also see a profiling entry `DAO_DETAILS:<method> (history/audit)` will return the time it took to create the additional records in these tables. 
+
+* In the case of a cacheable query -- e.g return a `record_id` associated to an object `uuid`, we may return the result from the cache and so this is the only case where `DAO_DETAILS:<method>:raw` will not be printed.
+
+* In all other cases, the `DAO_DETAILS:<method> (raw)` should match the `DAO:<method>` time.
+
+
+## GLOCK Profiling
+
+
+
+## Example
 
 As a result, Kill Bill will return a json object containing the hierarchy for the calls along with the time spent in uSec.
 
 Example (Note the piping to extract the response header, and format the json nicely):
 
 ```
-> curl  -v \
-        -X POST \
-        -u admin:password  \
-        -H 'Content-Type: application/json' \
-        -H 'X-Killbill-ApiKey:bob' \
-        -H 'X-Killbill-ApiSecret:lazar' \
-        -H 'X-Killbill-CreatedBy: creator' \
-        -H 'X-Killbill-Profiling-Req: API'  \
-        --data-binary '{"transactionType":"AUTHORIZE","amount":"10","currency":"USD"}'  \
-        "http://127.0.0.1:8080/1.0/kb/accounts/fff45ead-9d2a-4ca0-bc8c-c9a1be32eb0b/payments?pluginProperty=TEST_MODE%3DCONTROL" 2>&1 \
-       | grep 'X-Killbill-Profiling-Resp' \
-       | awk '{$1=$2=""; print $0}' \
-       | python -mjson.tool
+curl -v \
+> -u admin:password \
+> -H "X-Killbill-ApiKey: Perico" \
+> -H "X-Killbill-ApiSecret: Princess" \
+> -H "Content-Type: application/json" \
+> -H "X-Killbill-CreatedBy: demo" \
+> -H 'X-Killbill-Profiling-Req: JAXRS,API,DAO,DAO_DETAILS,DAO_CONNECTION,GLOCK' \
+> "http://127.0.0.1:8080/1.0/kb/paymentMethods/3dd4e9d3-2be3-4bf2-b1e4-64a1785afd53" 2>&1 \
+> | grep 'X-Killbill-Profiling-Resp' \
+> | awk '{$1=$2=""; print $0}' \
+> | jq '.'
 ```
 
+Will provide:
 
 
-```
-{
-    "rawData": [
-        {
-            "durationUsec": 3548,
-            "name": "API:getAccountById"
-        },
-        {
-            "durationUsec": 171,
-            "name": "API:checkCurrentUserPermissions"
-        },
-        {
-            "durationUsec": 93460,
-            "name": "API:createAuthorization"
-        }
-    ]
-}
-```
 
 # Client Side
 
