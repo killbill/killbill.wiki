@@ -44,10 +44,15 @@ In most cases we will have a profiling entry `DAO_DETAILS:<method> (raw)` that o
 
 * In all other cases, the `DAO_DETAILS:<method> (raw)` should match the `DAO:<method>` time.
 
-
 ## GLOCK Profiling
 
+The `GLOCK` mask will simply output the time it took to grab the database lock associated with a given `Account` -- the only kind of global lock currently supported in kill Bill.
 
+## PLUGIN Profiling
+
+This mask can be used to profile the time it takes for Kill Bill to make calls to a given plugin using a given plugin api. Here again, such plugin calls are being proxied using the `Proxy` mechanism, and the timing is taken from the [invocation handler](https://github.com/killbill/killbill-platform/blob/killbill-platform-0.37.7/osgi/src/main/java/org/killbill/billing/osgi/ContextClassLoaderHelper.java#L106).
+
+The information will contain the name of the plugin api class and the method being invoked.
 
 ## Example
 
