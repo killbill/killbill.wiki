@@ -74,8 +74,79 @@ curl -v \
 > | jq '.'
 ```
 
-Will provide:
+Response:
 
+```
+{
+  "rawData": [
+    {
+      "name": "JAXRS:1.0/kb/paymentMethods/3dd4e9d3-2be3-4bf2-b1e4-64a1785afd53",
+      "durationUsec": 7654,
+      "calls": [
+        {
+          "name": "API:getPaymentMethodById",
+          "durationUsec": 4158,
+          "calls": [
+            {
+              "name": "DAO_CONNECTION:get",
+              "durationUsec": 60
+            },
+            {
+              "name": "DAO:PaymentMethodSqlDao: getById",
+              "durationUsec": 1371,
+              "calls": [
+                {
+                  "name": "DAO_DETAILS:PaymentMethodSqlDao (raw): getById",
+                  "durationUsec": 1364
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "API:getAccountById",
+          "durationUsec": 2593,
+          "calls": [
+            {
+              "name": "API:getAccountById",
+              "durationUsec": 2462,
+              "calls": [
+                {
+                  "name": "API:getAccountByRecordIdInternal",
+                  "durationUsec": 2408,
+                  "calls": [
+                    {
+                      "name": "DAO_CONNECTION:get",
+                      "durationUsec": 40
+                    },
+                    {
+                      "name": "DAO:AccountSqlDao: getByRecordId",
+                      "durationUsec": 877,
+                      "calls": [
+                        {
+                          "name": "DAO_DETAILS:AccountSqlDao (raw): getByRecordId",
+                          "durationUsec": 872
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "API:getAccountAuditLogs",
+          "durationUsec": 6
+        }
+      ]
+    }
+  ]
+}
+```
+
+
+We can see that for each mask there is some profiling data and such data retains the struture of the calls being made.
 
 
 # Client Side
