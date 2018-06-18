@@ -1,1 +1,0 @@
-See https://github.com/killbill/killbill/releases/tag/killbill-0.18.0.
