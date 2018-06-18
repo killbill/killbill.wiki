@@ -37,4 +37,3 @@
   * [Kill Bill SAAS Demo](https://github.com/killbill/killbill/wiki/Kill-Bill-Demo)
 * Dev Notes
   * [PostgreSQL Dev Setup](https://github.com/killbill/killbill/wiki/PostgreSQL-dev-setup)
-  * [Kill Bill Packaging](https://github.com/killbill/killbill/wiki/How-to-package-Kill-Bill-with-plugins)
